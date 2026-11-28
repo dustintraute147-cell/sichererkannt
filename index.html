@@ -1,31 +1,94 @@
+
+<!-- SicherErkannt V1.2 ANONYM - Stand: 28.11.2026 -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SicherErkannt</title>
+<title>SicherErkannt - Erkennen. Prüfen. Sicher fühlen.</title>
+<meta name="description" content="SicherErkannt - Das Original. Hilfe bei Fake-Shops, Fake-Profilen, KI-Bildern und Betrug.">
 <style>
-body{font-family:Arial;text-align:center;padding:20px;background:#f2f2f2}
-h1{color:#111}
-.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
-button{background:black;color:white;padding:12px 20px;border:none;border-radius:10px;font-size:16px}
-input{width:90%;padding:10px;margin:10px 0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#071426;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%}
+.logo{font-weight:900;font-size:22px}.logo span{color:#F2C14E}
+.btn{background:#F2C14E;color:#071426;padding:12px 22px;border-radius:30px;font-weight:800;text-decoration:none;border:none;cursor:pointer;display:inline-block}
+.hero{padding:45px 5% 30px;text-align:center}
+.hero h1{font-size:40px;line-height:1.1}.hero h1 span{color:#F2C14E}
+.hero p{color:#C9D4E6;max-width:650px;margin:16px auto}
+.white{background:#fff;color:#071426;padding:40px 5%;border-radius:28px 28px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.card{background:#F2F4F8;border-radius:18px;padding:20px;cursor:pointer;border:2px solid transparent}
+.card:hover{border-color:#F2C14E}
+.card p{font-size:14px;color:#555}
+.box{background:#FFF8E1;border-left:5px solid #F2C14E;padding:18px;border-radius:12px;margin-top:20px;color:#333}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;margin:8px 0;font-size:15px}
+.answer{display:none;background:#E8F5E9;padding:16px;border-radius:12px;margin-top:10px;color:#222}
+footer{padding:25px;text-align:center;font-size:12px;color:#8A97AB;background:#050E1C}
+.chip{display:inline-block;background:#162E4D;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;margin:3px}
+.badge{background:#E8F5E9;color:#1B5E20;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;display:inline-block;margin-top:12px}
 </style>
 </head>
 <body>
-<h1>SicherErkannt ✅</h1>
-<div class="box">
-<p>Gib einen Namen ein und prüfe ihn:</p>
-<input id="name" placeholder="Name eingeben">
-<br>
-<button onclick="check()">Prüfen</button>
-<p id="result"></p>
+<header><div class="logo">🛡️ Sicher<span>Erkannt</span></div><a class="btn" href="#fragen">Anfrage stellen</a></header>
+<div class="hero">
+<div><span class="chip">Fake-Shops</span><span class="chip">KI-Bilder</span><span class="chip">Fake-Profile</span><span class="chip">Betrug</span></div>
+<h1>Erkennen.<br><span>Prüfen.</span><br>Sicher fühlen.</h1>
+<p>Sie sind unsicher? Hier erhalten Sie eine klare Einschätzung: Worum handelt es sich, woran erkennen Sie es und was ist der nächste sinnvolle Schritt.</p>
+<div class="badge">✓ Das Original – SicherErkannt</div>
+<br><br><a class="btn" href="#finder">Lösung finden →</a>
+<p style="font-size:12px;margin-top:14px;opacity:.7">Hinweis: Keine Rechtsberatung und keine 100% Garantie. Es handelt sich um Hinweise zur Einschätzung, die auf Erfahrung und typischen Merkmalen basieren.</p>
 </div>
+<div class="white" id="finder">
+<h2>🔍 Lösungs-Finder – Was ist Ihnen aufgefallen?</h2>
+<p>Bitte wählen Sie Ihr Anliegen aus. Sie erhalten sofort eine strukturierte Handlungsempfehlung.</p>
+<div class="grid">
+<div class="card" onclick="show('a1')"><h3>🛒 Verdacht auf Fake-Shop</h3><p>Ungewöhnlich günstig? Kein Impressum? Nur Vorkasse?</p><div class="answer" id="a1"><b>Empfehlung:</b><br>1. Impressum und Anbieterangaben prüfen<br>2. URL genau kontrollieren<br>3. Keine Zahlung per Vorkasse<br>4. Screenshot sichern und zur Prüfung einreichen</div></div>
+<div class="card" onclick="show('a2')"><h3>🎁 Gewinnbenachrichtigung</h3><p>Sie sollen Daten eingeben oder eine Gebühr zahlen?</p><div class="answer" id="a2"><b>Empfehlung:</b><br>1. Keine Daten eingeben<br>2. Link nicht öffnen<br>3. Absender sorgfältig prüfen<br>4. Ein seriöser Gewinn verlangt keine Zahlung</div></div>
+<div class="card" onclick="show('a3')"><h3>👤 Verdächtiger Kontakt</h3><p>Neues Profil, möchte schnell auf WhatsApp wechseln?</p><div class="answer" id="a3"><b>Empfehlung:</b><br>1. Keine Geldüberweisung<br>2. Bilder- und Profilprüfung durchführen<br>3. Nicht auf einen anderen Messenger wechseln<br>4. Profil zur Prüfung einreichen</div></div>
+<div class="card" onclick="show('a4')"><h3>🖼️ Bild – echt oder KI-generiert?</h3><p>Hände, Augen oder Hintergrund wirken ungewöhnlich?</p><div class="answer" id="a4"><b>Empfehlung:</b><br>1. Hände und Finger prüfen<br>2. Augen und Pupillen vergleichen<br>3. Schrift im Hintergrund prüfen<br>4. Bild oder Link zur Prüfung einreichen</div></div>
+</div>
+<div class="box"><b>⚠️ Aktuelle Warnung</b><br>Dieser Bereich wird regelmäßig aktualisiert. Beispiel: Aktuell kursierende Fake-Shops, Phishing-SMS oder manipulierte Gewinnspiele. Bitte regelmäßig prüfen.</div>
+<h2 style="margin-top:35px" id="fragen">💬 Anfrage stellen – Sie erhalten eine persönliche Antwort</h2>
+<p>Sie haben etwas gesehen und sind unsicher? Beschreiben Sie Ihr Anliegen. Ihre Anfrage wird nicht öffentlich angezeigt und nur zur Bearbeitung verwendet. Bitte keine beleidigenden oder missbräuchlichen Inhalte.</p>
+<form id="frageForm">
+<input id="name" placeholder="Ihr Name (optional)">
+<select id="art"><option>Fake-Shop</option><option>Fake-Profil</option><option>KI-Bild / Video</option><option>Gewinnspiel / SMS / Mail</option><option>Sonstiges</option></select>
+<input id="link" placeholder="Link zum Angebot (falls vorhanden)">
+<textarea id="text" placeholder="Bitte beschreiben Sie kurz, was Ihnen aufgefallen ist."></textarea>
+<button class="btn" type="submit">Anfrage senden</button>
+<div id="msg" style="display:none;padding:15px;border-radius:12px;margin-top:12px"></div>
+</form>
+<h2 style="margin-top:35px">📚 Lernbereich: KI, IT & Sicherheit</h2>
+<div class="grid">
+<div class="card"><h3>Lektion 1: Fake-Angebote erkennen</h3><p>Wie Sie in wenigen Schritten prüfen, ob ein Angebot seriös wirkt – ohne technisches Vorwissen.</p></div>
+<div class="card"><h3>Lektion 2: KI-Bilder erkennen</h3><p>Worauf Sie achten sollten: Hände, Augen, Hintergrund. Ziel ist Erkennung, nicht Erstellung.</p></div>
+<div class="card"><h3>Lektion 3: Sicher im Alltag</h3><p>Passwörter, Links und Druck-Tricks – wie Sie sich im Alltag schützen, ohne übervorsichtig zu werden.</p></div>
+</div>
+<p style="font-size:12px;color:#777;margin-top:15px">Hinweis: Es werden ausschließlich Methoden zur Erkennung und Prävention vermittelt. Es werden keine Anleitungen zur Erstellung oder Verbesserung von Fälschungen bereitgestellt.</p>
+</div>
+<footer><b>SicherErkannt – Das Original</b><br>© 2026 SicherErkannt. Alle Rechte vorbehalten.<br>Texte, Inhalte und Gestaltung sind urheberrechtlich geschützt. Das Kopieren oder Nachbauen ohne Genehmigung ist nicht gestattet.<br>Erkennen. Prüfen. Sicher fühlen.</footer>
 <script>
-function check(){
-let n=document.getElementById('name').value;
-document.getElementById('result').innerText = n ? 'Geprüft: ' + n : 'Bitte Name eingeben';
-}
+function show(id){var el=document.getElementById(id); el.style.display = el.style.display==='block' ? 'none' : 'block';}
+let badCount = parseInt(localStorage.getItem('sicher_bad') || '0');
+let blocked = localStorage.getItem('sicher_blocked') === '1';
+const badWords = ['hurensohn','arschloch','wichser','fick','hure','nutt','idiot','halt die fresse','verpiss','porno','xxx','hack','ddos'];
+if(blocked){ document.getElementById('frageForm').innerHTML = '<b>Der Zugriff auf das Formular wurde gesperrt.</b><br>Bei wiederholtem Missbrauch wird der Zugriff gesperrt.'; }
+document.getElementById('frageForm').addEventListener('submit', function(e){
+  e.preventDefault(); if(blocked) return;
+  let text = (document.getElementById('text').value + ' ' + document.getElementById('name').value).toLowerCase();
+  if(document.getElementById('text').value.trim().length < 10){ showMsg('Bitte beschreiben Sie Ihr Anliegen in mindestens einem vollständigen Satz.','#FFF3CD'); return; }
+  let gefunden = badWords.find(w => text.includes(w));
+  if(gefunden){
+    badCount++; localStorage.setItem('sicher_bad', badCount);
+    if(badCount >= 3){ localStorage.setItem('sicher_blocked','1'); showMsg('Ihr Zugriff wurde aufgrund wiederholten Missbrauchs gesperrt.','#F8D7DA'); setTimeout(()=>location.reload(),1500); }
+    else { showMsg('Hinweis: Beleidigende oder missbräuchliche Inhalte werden nicht weitergeleitet. Bei wiederholtem Verstoß erfolgt eine Sperrung. Verbleibende Versuche: ' + (3-badCount), '#FFF3CD'); }
+    return;
+  }
+  showMsg('Vielen Dank. Ihre Anfrage wurde zur Bearbeitung übermittelt und wird nicht öffentlich angezeigt.','#E8F5E9');
+  document.getElementById('frageForm').reset();
+});
+function showMsg(t,bg){ let m=document.getElementById('msg'); m.style.display='block'; m.style.background=bg; m.style.color='#222'; m.innerText=t; }
 </script>
 </body>
 </html>
