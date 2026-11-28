@@ -1,4 +1,3 @@
-<!-- SicherErkannt V2.3 PRO - Video + Löschen + Alle Strukturen + E-Mail Anfrage -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -17,7 +16,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:16p
 .white{background:#fff;color:#071426;padding:40px 5%;border-radius:28px 28px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
 .card{background:#F2F4F8;border-radius:18px;padding:20px;cursor:pointer;border:2px solid transparent}
-.card:hover{border-color:#F2C14E}.card p{font-size:14px;color:#555}
+.card p{font-size:14px;color:#555}
 .box{background:#FFF8E1;border-left:5px solid #F2C14E;padding:18px;border-radius:12px;margin-top:20px;color:#333}
 input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;margin:8px 0;font-size:15px;color:#071426}
 .answer{display:none;background:#E8F5E9;padding:16px;border-radius:12px;margin-top:10px;color:#222}
@@ -25,13 +24,10 @@ footer{padding:25px;text-align:center;font-size:12px;color:#8A97AB;background:#0
 .chip{display:inline-block;background:#162E4D;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;margin:3px}
 .badge{background:#E8F5E9;color:#1B5E20;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;display:inline-block;margin-top:12px}
 .pro-tool{background:#0B1D33;color:#fff;border-radius:18px;padding:24px;margin-top:30px}
-.pro-tool h2{color:#fff}.pro-tool > p{color:#D7E0EC}
-.pro-box{background:#fff;color:#071426;border-radius:14px;padding:18px;margin-top:16px}.pro-box h3{color:#071426}
+.pro-tool h2{color:#fff}.pro-tool>p{color:#D7E0EC}
+.pro-box{background:#fff;color:#071426;border-radius:14px;padding:18px;margin-top:16px}
 .pro-check{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin:10px 0}
-.pro-check b{display:block;color:#071426}.pro-check p{color:#334155;font-size:14px;margin:6px 0 8px}
-.check-row{display:flex;align-items:flex-start;gap:10px;margin:10px 0}
-.check-row input[type=checkbox]{width:22px;height:22px;min-width:22px;margin:2px 0 0 0;accent-color:#071426;cursor:pointer}
-.check-row span{font-size:15px;line-height:1.4;color:#071426}
+.pro-check b{color:#071426}.pro-check p{color:#334155;font-size:14px;margin:6px 0 8px}
 #preview{width:100%;max-height:320px;object-fit:contain;border-radius:10px;margin-top:12px;display:none;background:#eee}
 #previewVideo{width:100%;max-height:320px;border-radius:10px;margin-top:12px;display:none;background:#000}
 .info{background:#F1F5F9;padding:12px;border-radius:10px;font-size:14px;line-height:1.6;margin-top:12px;color:#071426}
@@ -39,236 +35,214 @@ footer{padding:25px;text-align:center;font-size:12px;color:#8A97AB;background:#0
 .btn-outline{background:#fff;color:#071426;border:2px solid #071426;padding:11px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
 .btn-red{background:#FEE2E2;color:#991B1B;border:2px solid #FCA5A5;padding:11px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
 .result{padding:16px;border-radius:12px;margin-top:18px;display:none}
-.result h3{font-size:19px;line-height:1.3;margin-bottom:8px;color:#071426 !important}
-.result p,.result li{font-size:15px;line-height:1.5;color:#071426 !important}
-.result.green{background:#DCFCE7;border:2px solid #16A34A}.result.yellow{background:#FEF9C3;border:2px solid #CA8A04}.result.red{background:#FEE2E2;border:2px solid #DC2626}
-.small{font-size:13px;color:#475569}.special-text{color:#334155 !important;font-size:14px;line-height:1.5;margin:8px 0}
+.result h3{font-size:19px;margin-bottom:8px;color:#071426}
+.result p,.result li{font-size:15px;line-height:1.5;color:#071426}
+.result.green{background:#DCFCE7;border:2px solid #16A34A}
+.result.yellow{background:#FEF9C3;border:2px solid #CA8A04}
+.result.orange{background:#FFEDD5;border:2px solid #EA580C}
+.result.red{background:#FEE2E2;border:2px solid #DC2626}
+.small{font-size:13px;color:#475569}
 .explain{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:12px;margin-top:8px;font-size:14px;line-height:1.5;color:#1E3A8A}
+.q3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.q3 button{padding:12px;border-radius:12px;border:2px solid #CBD5E1;background:#fff;font-weight:700;cursor:pointer;color:#071426}
+.q3 button.active{background:#071426;color:#fff}
+.step-label{font-size:12px;font-weight:800;letter-spacing:1px;color:#92400E;background:#FEF3C7;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs button{padding:11px 14px;border-radius:30px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.tabs button.active{background:#F2C14E;color:#071426;border-color:#F2C14E}
+.modul{display:none}.modul.active{display:block}
+.check-row{display:flex;gap:10px;margin:10px 0}
+.check-row input{width:22px;height:22px;min-width:22px}
 </style>
 </head>
 <body>
 <header><div class="logo">🛡️ Sicher<span>Erkannt</span></div><a class="btn" href="#fragen">Anfrage stellen</a></header>
 <div class="hero">
-<div><span class="chip">Fake-Shops</span><span class="chip">KI-Bilder</span><span class="chip">KI-Videos</span><span class="chip">Fake-Profile</span><span class="chip">Betrug</span></div>
+<div><span class="chip">Fake-Shops</span><span class="chip">KI-Bilder</span><span class="chip">KI-Videos</span><span class="chip">Fake-Profile</span><span class="chip">Chats</span><span class="chip">Mails</span><span class="chip">Mobbing</span><span class="chip">Identitäts-Klau</span></div>
 <h1>Erkennen.<br><span>Prüfen.</span><br>Sicher fühlen.</h1>
-<p>Sie sind unsicher? Prüfen Sie Ihr Bild oder Video jetzt selbst - professionell und strukturiert. Bei speziellen Fällen übernehmen wir die Detail-Prüfung.</p>
-<div class="badge">✓ Das Original – SicherErkannt</div>
-<br><br><a class="btn" href="#tool">Bild / Video jetzt prüfen →</a>
-<p style="font-size:12px;margin-top:14px;opacity:.7">Hinweis: Keine Rechtsberatung und keine 100% Garantie. Es handelt sich um Hinweise zur Einschätzung, die auf Erfahrung und typischen Merkmalen basieren.</p>
+<p>Die professionelle Prüf-Seite. Wir unterscheiden: Echt, Echt aber bearbeitet, und Komplett KI-generiert. Fair, strukturiert, ohne falsche Anschuldigung.</p>
+<div class="badge">✓ Das Original – SicherErkannt</div><br><br><a class="btn" href="#tool">Jetzt prüfen →</a>
+<p style="font-size:12px;margin-top:14px;opacity:.7">Hinweis: Keine Rechtsberatung und keine 100% Garantie. Einschätzung auf Basis typischer Merkmale. Ein einzelnes Merkmal ist kein Beweis.</p>
 </div>
-<div class="white" id="finder">
-<h2>🔍 Lösungs-Finder – Was ist Ihnen aufgefallen?</h2>
-<p>Bitte wählen Sie Ihr Anliegen aus. Sie erhalten sofort eine strukturierte Handlungsempfehlung.</p>
+<div class="white">
+<h2>🔍 Lösungs-Finder</h2>
 <div class="grid">
-<div class="card" onclick="show('a1')"><h3>🛒 Verdacht auf Fake-Shop</h3><p>Ungewöhnlich günstig? Kein Impressum? Nur Vorkasse?</p><div class="answer" id="a1"><b>Empfehlung:</b><br>1. Impressum prüfen<br>2. URL genau kontrollieren<br>3. Keine Zahlung per Vorkasse<br>4. Screenshot sichern und zur Prüfung einreichen</div></div>
-<div class="card" onclick="show('a2')"><h3>🎁 Gewinnbenachrichtigung</h3><p>Sie sollen Daten eingeben oder eine Gebühr zahlen?</p><div class="answer" id="a2"><b>Empfehlung:</b><br>1. Keine Daten eingeben<br>2. Link nicht öffnen<br>3. Absender prüfen<br>4. Ein seriöser Gewinn verlangt keine Zahlung</div></div>
-<div class="card" onclick="show('a3')"><h3>👤 Verdächtiger Kontakt</h3><p>Neues Profil, möchte schnell auf WhatsApp wechseln?</p><div class="answer" id="a3"><b>Empfehlung:</b><br>1. Keine Geldüberweisung<br>2. Bilder- und Profilprüfung durchführen<br>3. Nicht auf anderen Messenger wechseln<br>4. Profil zur Prüfung einreichen</div></div>
-<div class="card" onclick="show('a4')"><h3>🖼️ Bild / 🎥 Video – echt oder KI?</h3><p>Hände, Augen, Hintergrund oder Bewegung wirken ungewöhnlich?</p><div class="answer" id="a4"><b>Empfehlung:</b><br>1. Hände und Finger prüfen<br>2. Augen und Pupillen vergleichen<br>3. Schrift, Natur, Schatten prüfen<br>4. Bei Video: Lippen, Bewegung, Ton prüfen<br>5. Bild / Video zur Prüfung einreichen</div></div>
+<div class="card" onclick="show('a1')"><h3>🛒 Fake-Shop</h3><p>Ungewöhnlich günstig? Kein Impressum?</p><div class="answer" id="a1"><b>Empfehlung:</b><br>1. Impressum prüfen<br>2. URL kontrollieren<br>3. Keine Vorkasse<br>4. Screenshot sichern</div></div>
+<div class="card" onclick="show('a2')"><h3>🎁 Gewinn</h3><p>Daten eingeben oder Gebühr zahlen?</p><div class="answer" id="a2"><b>Empfehlung:</b><br>1. Keine Daten eingeben<br>2. Link nicht öffnen<br>3. Absender prüfen</div></div>
+<div class="card" onclick="show('a3')"><h3>👤 Fake-Profil</h3><p>Neues Profil, will auf WhatsApp?</p><div class="answer" id="a3"><b>Empfehlung:</b><br>1. Kein Geld schicken<br>2. Profil prüfen<br>3. Nicht wechseln</div></div>
+<div class="card" onclick="show('a4')"><h3>🖼️ Bild / Video</h3><p>Echt, bearbeitet oder generiert?</p><div class="answer" id="a4"><b>Unterschied:</b><br>• Echt = alles original<br>• Bearbeitet = Person echt, z.B. Hintergrund verändert<br>• Generiert = Person gibt es gar nicht</div></div>
 </div>
-
 <div class="pro-tool" id="tool">
-<span class="badge">PROFESSIONELLES PRÜF-TOOL • BILD & VIDEO • DATEN BLEIBEN AUF IHREM GERÄT</span>
-<h2 style="margin-top:12px">🛡️ Bild- / Video-Prüfung - Professioneller Prüfprozess</h2>
-<p>Prüfung in 4 logischen Schritten. Ihr Bild / Video wird nur in Ihrem Browser verarbeitet und nicht auf einen Server hochgeladen.</p>
-<div class="pro-box">
-<h3>Schritt 1: Datei sichern & hochladen</h3>
-<p class="small">Bild (JPG, PNG) oder Video (MP4, MOV) - max. empfohlen 50 MB.</p>
+<span class="badge">PRÜF-CENTER • 6 BEREICHE • NUR EIN BEREICH SICHTBAR</span>
+<h2 style="margin-top:12px">🛡️ Prüf-Center - Bereich wählen</h2>
+<p>Nur ein Bereich wird angezeigt. So bleibt es sauber und professionell.</p>
+<div class="tabs">
+<button class="active" onclick="switchMod('bild',this)">🖼️ Bild / Video</button>
+<button onclick="switchMod('chat',this)">💬 Chat</button>
+<button onclick="switchMod('mail',this)">📧 Mail / SMS</button>
+<button onclick="switchMod('profil',this)">👤 Fake-Profil</button>
+<button onclick="switchMod('mobbing',this)">😔 Mobbing</button>
+<button onclick="switchMod('identitaet',this)">🛡️ Identitäts- & Daten-Klau</button>
+</div>
+
+<div class="pro-box modul active" id="mod-bild">
+<span class="step-label">BILD / VIDEO - ECHT / BEARBEITET / GENERIERT</span>
+<h3>Ist es Echt, Bearbeitet oder Generiert?</h3>
+<p class="small">🟢 Echt = alles original<br>🟡 Echt, aber bearbeitet = Person gibt es wirklich, aber z.B. Hintergrund / Haut verbessert<br>🔴 Generiert = Person gibt es gar nicht</p>
 <input type="file" id="fileInput" accept="image/*,video/*">
-<img id="preview">
-<video id="previewVideo" controls></video>
+<img id="preview"><video id="previewVideo" controls></video>
 <div id="fileInfo" class="info" style="display:none"></div>
-<button id="clearBtn" class="btn-red" style="display:none" onclick="clearFile()">❌ Datei entfernen - Neue Auswahl</button>
-
-<h3 style="margin-top:20px">Schritt 2: Herkunft & Logik</h3>
-<div class="pro-check">
-<b>1. Herkunft der Datei</b>
-<p>Woher stammt die Datei? Wichtig, aber allein kein Beweis für Echtheit. Ein KI-Bild kann auch "vom Fotografen" kommen - deshalb prüfen wir weiter.</p>
-<select id="q1"><option value="">Bitte wählen - Pflicht!</option><option value="0">Direkt vom Fotografen / Original-Kamera</option><option value="1">Per E-Mail erhalten</option><option value="2">Per WhatsApp / Messenger erhalten (komprimiert)</option><option value="3">Aus Social Media / Screenshot / Bildschirmaufnahme</option><option value="4">Von unbekannter Person / Unbekannte Quelle</option></select>
-<div class="explain"><b>Warum wichtig?</b> WhatsApp & Screenshots löschen Original-Daten. Das macht eine Prüfung schwerer, ist aber allein kein Beweis für Fälschung.</div>
+<button id="clearBtn" class="btn-red" style="display:none" onclick="clearFile()">❌ Datei entfernen</button>
+<div class="pro-check"><b>Warst du selbst dabei?</b><p>Wenn du live dabei warst, ist es echt - egal wie unscharf.</p><select id="live"><option value="nein">Nein / Nur erhalten</option><option value="ja">Ja, ich war selbst dabei</option><option value="bekannt">Von Person, der ich 100% vertraue</option></select></div>
+<div class="pro-check"><b>Qualität?</b><select id="qualitaet"><option value="gut">Gut / Scharf</option><option value="mittel">Mittel / Etwas unscharf</option><option value="schlecht">Schlecht / Altes Handy / Screenshot / WhatsApp</option></select><div class="explain">Schlechte Qualität sieht aus wie KI, ist aber oft echt. Das wird rausgerechnet.</div></div>
+<div class="pro-check"><b>1. Ist etwas PHYSIKALISCH UNMÖGLICH?</b><p>Nicht unscharf, sondern unmöglich: 6 Finger, Schatten in 2 Richtungen.</p><div class="q3" id="f1"><button onclick="setQ('f1','nein',this)">Nein</button><button onclick="setQ('f1','unsicher',this)">Unsicher</button><button onclick="setQ('f1','ja',this)">Ja, unmöglich</button></div></div>
+<div class="pro-check"><b>2. Sieht es nur VERSCHÖNERT aus?</b><p>Haut zu glatt, Himmel zu perfekt - aber Person sonst echt? = Bearbeitet, nicht Fake.</p><div class="q3" id="f2"><button onclick="setQ('f2','nein',this)">Nein, natürlich</button><button onclick="setQ('f2','bearbeitet',this)">Ja, verschönert</button><button onclick="setQ('f2','ja',this)">Ja, komplett falsch</button></div></div>
+<div class="pro-check"><b>3. Gesicht / Hände eindeutig falsch?</b><p>Verwachsen, verzerrt - nicht nur verpixelt.</p><div class="q3" id="f3"><button onclick="setQ('f3','nein',this)">Nein</button><button onclick="setQ('f3','unsicher',this)">Unsicher</button><button onclick="setQ('f3','ja',this)">Ja, falsch</button></div></div>
+<div class="pro-check"><b>Rückwärtssuche</b><button class="btn-outline" onclick="window.open('https://lens.google.com/','_blank')">🔍 Google Lens</button><button class="btn-outline" onclick="window.open('https://tineye.com/','_blank')">🔍 TinEye</button><select id="q4" style="margin-top:10px"><option value="0">Nirgends gefunden</option><option value="2">Auf seriösen Seiten gefunden</option><option value="4">Auf vielen fremden Seiten gefunden</option></select></div>
+<button class="btn" style="width:100%" onclick="auswertenBild()">➔ PRÜFBERICHT ERSTELLEN</button><div id="resultBild" class="result"></div>
 </div>
 
-<div class="pro-check">
-<b>2. Metadaten (EXIF)</b>
-<p>Bei professionellen Originalen sind meist Datum und Kamera vorhanden. Fehlende Daten sind ein Warnsignal.</p>
-<div id="exifInfo" class="info">Noch keine Datei geladen.</div>
+<div class="pro-box modul" id="mod-chat">
+<span class="step-label">CHAT-PRÜFUNG</span><h3>Wurde der Chat gefälscht?</h3>
+<div class="pro-check"><b>1. Passen Uhrzeit + Reihenfolge?</b><select id="chat1"><option value="0">Ja, alles passt</option><option value="2">Unsicher</option><option value="4">Nein, passt nicht</option></select></div>
+<div class="pro-check"><b>2. Schreibt die Person plötzlich ganz anders?</b><select id="chat2"><option value="0">Nein, wie immer</option><option value="2">Unsicher</option><option value="4">Ja, ganz anders</option></select></div>
+<div class="pro-check"><b>3. Sieht der Screenshot bearbeitet aus?</b><select id="chat3"><option value="0">Nein, normal</option><option value="2">Unsicher</option><option value="4">Ja, bearbeitet</option></select></div>
+<button class="btn" style="width:100%" onclick="auswertenEinfach('chat1,chat2,chat3','resultChat')">➔ CHAT-PRÜFBERICHT</button><div id="resultChat" class="result"></div>
 </div>
 
-<h3>Schritt 3: Detaillierte Sichtprüfung - Was sehen Sie wirklich?</h3>
-<p class="small">Bitte ehrlich alles ankreuzen, was Ihnen auffällt. Ein einzelner Punkt reicht schon, um das Ergebnis zu ändern - Herkunft allein macht nichts mehr grün.</p>
-
-<div class="pro-check">
-<b>3a. Mensch & Körper - wenn Menschen zu sehen sind</b>
-<label class="check-row"><input type="checkbox" class="vis"><span>Hände / Finger: zu viele, zu wenige, verwachsen, unnatürliche Form</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Augen / Zähne / Ohren: unterschiedlich groß, verzerrt, unnatürlich</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Gesicht / Haut: zu glatt, plastikartig, keine Poren, kein Bartwuchs wo er sein müsste</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Körper / Kleidung: Arme / Beine unnatürlich lang, Kleidung verschmilzt mit Haut / Hintergrund</span></label>
-<div class="explain"><b>Warum?</b> KI hat Probleme mit Details. Hände sind das bekannteste Beispiel, aber auch Zähne und Ohren verraten oft KI.</div>
+<div class="pro-box modul" id="mod-mail">
+<span class="step-label">MAIL / SMS / BRIEF</span><h3>Ist die Mail / SMS echt oder Phishing?</h3>
+<div class="pro-check"><b>1. Passt die Absender-Adresse?</b><select id="mail1"><option value="0">Ja, passt</option><option value="2">Unsicher</option><option value="4">Nein, komisch</option></select></div>
+<div class="pro-check"><b>2. Druck / Drohung?</b><p>"Sofort zahlen, sonst gesperrt" = typisch Fake.</p><select id="mail2"><option value="0">Nein, ruhig</option><option value="2">Etwas Druck</option><option value="4">Ja, starker Druck</option></select></div>
+<div class="pro-check"><b>3. Sollst du auf Link klicken / Daten eingeben?</b><select id="mail3"><option value="0">Nein</option><option value="2">Unsicher</option><option value="4">Ja, Link / Daten</option></select></div>
+<button class="btn" style="width:100%" onclick="auswertenEinfach('mail1,mail2,mail3','resultMail')">➔ MAIL-PRÜFBERICHT</button><div id="resultMail" class="result"></div>
 </div>
 
-<div class="pro-check">
-<b>3b. Schrift, Logo & Strukturen</b>
-<label class="check-row"><input type="checkbox" class="vis"><span>Schrift / Logo / Zahlen: verzerrt, Buchstabensalat, fehlerhaft</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Gebäude / Möbel / Gegenstände: krumme Linien, schiefe Fenster, unlogische Formen</span></label>
-<div class="explain"><b>Warum?</b> KI kann keine echte Schrift. Wenn ein Schild komische Buchstaben hat, ist das ein sehr starkes KI-Zeichen.</div>
+<div class="pro-box modul" id="mod-profil">
+<span class="step-label">FAKE-PROFIL</span><h3>Ist das Profil echt oder geklaut?</h3>
+<div class="pro-check"><b>1. Wie alt ist das Profil?</b><select id="prof1"><option value="0">Alt, viele Beiträge</option><option value="2">Mittel</option><option value="4">Ganz neu, kaum Beiträge</option></select></div>
+<div class="pro-check"><b>2. Bilder woanders gefunden?</b><select id="prof2"><option value="0">Nur hier gefunden</option><option value="2">Nicht geprüft</option><option value="4">Woanders / anderer Name gefunden</option></select></div>
+<div class="pro-check"><b>3. Verhalten?</b><select id="prof3"><option value="0">Normal</option><option value="2">Unsicher</option><option value="4">Will sofort WhatsApp / Geld / Druck</option></select></div>
+<button class="btn-outline" onclick="window.open('https://lens.google.com/','_blank')">🔍 Profilbild in Google Lens prüfen</button>
+<button class="btn" style="width:100%;margin-top:10px" onclick="auswertenEinfach('prof1,prof2,prof3','resultProfil')">➔ PROFIL-PRÜFBERICHT</button><div id="resultProfil" class="result"></div>
 </div>
 
-<div class="pro-check">
-<b>3c. Natur, Wetter & Umgebung - Wolken, Regen, Blitz & Co.</b>
-<label class="check-row"><input type="checkbox" class="vis"><span>Wolken / Himmel: unnatürliche Formen, Wolken verschmelzen, doppelte Sonnen</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Regen / Schnee / Wasser / Blitz: fällt falsch, spiegelt falsch, Blitz ohne Donner / Licht passt nicht</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Bäume / Pflanzen / Tiere: Blätter wie gemalt, Tiere mit falschen Beinen / Augen</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Feuer / Rauch / Explosion: sieht künstlich, zu glatt, keine echten Details aus</span></label>
-<div class="explain"><b>Warum?</b> Natur folgt Physik. KI erfindet Natur. Wenn Regen nach oben fällt, Wasser falsch spiegelt oder Wolken wie Watte aussehen, ist das ein Warnsignal.</div>
+<div class="pro-box modul" id="mod-mobbing">
+<span class="step-label">MOBBING / DROHUNG</span><h3>Wirst du angegriffen / bedroht?</h3>
+<p class="small">Wichtig: Nichts löschen. Alles sichern. Du bist nicht schuld.</p>
+<div class="pro-check"><b>1. Was passiert?</b><select id="mob1"><option value="1">Beleidigung / Auslachen</option><option value="3">Drohung / Erpressung</option><option value="4">Fake-Bilder / Gerüchte über mich</option></select></div>
+<div class="pro-check"><b>2. Wie oft?</b><select id="mob2"><option value="1">Einmal</option><option value="2">Mehrmals</option><option value="4">Immer wieder / Von mehreren</option></select></div>
+<div class="pro-check"><b>3. Beweise gesichert?</b><select id="mob3"><option value="0">Ja, Screenshot mit Datum + Name</option><option value="2">Teilweise</option><option value="4">Nein, noch nichts</option></select></div>
+<button class="btn" style="width:100%" onclick="auswertenMobbing()">➔ SOFORT-PLAN FÜR MOBBING</button><div id="resultMobbing" class="result"></div>
 </div>
 
-<div class="pro-check">
-<b>3d. Licht, Schatten & Physik - Der Logik-Test</b>
-<label class="check-row"><input type="checkbox" class="vis"><span>Licht / Schatten: Schatten in verschiedene Richtungen, Person hell, Hintergrund dunkel</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Spiegelung / Perspektive: Spiegelbild zeigt was anderes, Größenverhältnisse stimmen nicht</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Hintergrund: unscharf an den Rändern, verzerrt, Person wirkt reingeschnitten</span></label>
-<div class="explain"><b>Warum?</b> In der echten Welt kommt Licht aus einer Richtung. Wenn Schatten in 2 Richtungen gehen, kann das Bild nicht echt sein.</div>
-</div>
-
-<div class="pro-check" id="videoCheck" style="display:none">
-<b>3e. Nur bei Video: Bewegung & Ton</b>
-<label class="check-row"><input type="checkbox" class="vis"><span>Lippen / Sprache: Lippen bewegen sich nicht passend zum Ton, Stimme klingt roboterhaft</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Bewegung: Hände / Gesicht verschwimmen, ruckeln, springen plötzlich</span></label>
-<label class="check-row"><input type="checkbox" class="vis"><span>Wechsel: Licht / Hintergrund wechselt plötzlich ohne Grund</span></label>
-<div class="explain"><b>Warum?</b> KI-Videos haben oft Probleme mit Bewegung. Ein echter Mensch bewegt sich flüssig, KI ruckelt oder verliert Details.</div>
-</div>
-
-<div class="pro-check">
-<b>3f. Sonstige Auffälligkeit - Was fällt Ihnen noch auf?</b>
-<p>Hier können Sie alles eintragen, was oben nicht steht - z.B. "Die Wolke sieht komisch aus" oder "Der Regen ist falsch".</p>
-<textarea id="sonstiges" placeholder="z.B. Die Wolken sehen gemalt aus, der Blitz passt nicht, das Wasser spiegelt falsch..."></textarea>
-</div>
-
-<h3>Schritt 4: Rückwärtssuche</h3>
-<div class="pro-check">
-<b>4. Herkunft im Internet prüfen</b>
-<p>Prüfen Sie, ob die Datei bereits woanders verwendet wurde. Das ist der stärkste Hinweis auf geklaute / Fake-Inhalte.</p>
-<button class="btn-outline" onclick="window.open('https://lens.google.com/','_blank')">🔍 Google Lens öffnen - Bild dort hochladen</button>
-<button class="btn-outline" onclick="window.open('https://tineye.com/','_blank')">🔍 TinEye öffnen - Bild dort hochladen</button>
-<label style="margin-top:10px;font-weight:bold;color:#071426">Ergebnis der Rückwärtssuche:</label>
-<select id="q4"><option value="">Bitte wählen - Pflicht!</option><option value="0">Datei wurde nirgends sonst gefunden - spricht für Original</option><option value="2">Datei wurde auf seriösen Seiten gefunden</option><option value="4">Datei wurde auf vielen fremden / verdächtigen Seiten gefunden</option><option value="4">Datei wurde mit anderem Namen / anderem Zusammenhang gefunden</option></select>
-</div>
-
-<button class="btn" style="width:100%;margin-top:14px" onclick="auswerten()">➔ PRÜFBERICHT ERSTELLEN</button>
-<div id="result" class="result"></div>
-
-<div id="specialBox" style="display:none;margin-top:20px;border-top:1px solid #E2E8F0;padding-top:16px">
-<h3>Spezielle Anfrage - Detail-Prüfung durch SicherErkannt</h3>
-<p class="special-text">Für gerichtsfeste, geschäftliche oder komplexe Fälle. Wir prüfen manuell mit forensischen Methoden.</p>
-<a href="#fragen" class="btn-dark" style="display:block;text-align:center;text-decoration:none;padding:14px;border-radius:30px">Spezielle Prüfung anfragen →</a>
-</div>
+<div class="pro-box modul" id="mod-identitaet">
+<span class="step-label">IDENTITÄTS- & DATEN-KLAU - ABSCHLUSS-TOOL</span><h3>Wurden deine Fotos, Videos oder Daten geklaut?</h3>
+<div class="pro-check"><b>1. Was wurde geklaut?</b><p>Alles ankreuzen, was zutrifft:</p>
+<label class="check-row"><input type="checkbox" class="id-check" data-punkte="2"><span>Mein Foto / Video - ohne Erlaubnis benutzt</span></label>
+<label class="check-row"><input type="checkbox" class="id-check" data-punkte="2"><span>Mein Name + Foto - gibt sich als mich aus</span></label>
+<label class="check-row"><input type="checkbox" class="id-check" data-punkte="4"><span>Mein Ausweis / Pass - Foto davon im Umlauf</span></label>
+<label class="check-row"><input type="checkbox" class="id-check" data-punkte="3"><span>Meine Adresse / Telefon / E-Mail</span></label>
+<label class="check-row"><input type="checkbox" class="id-check" data-punkte="4"><span>Mein Passwort / Zugang zu Account</span></label>
+<label class="check-row"><input type="checkbox" class="id-check" data-punkte="5"><span>Meine IBAN / Bankdaten / Kreditkarte</span></label></div>
+<div class="pro-check"><b>2. Wo wird es benutzt?</b><select id="id-wo"><option value="1">Nur auf einem Profil</option><option value="2">Auf mehreren Profilen</option><option value="4">Für Betrug / Geld fordern / Erpressung</option></select></div>
+<div class="pro-check"><b>3. Beweise gesichert?</b>
+<label class="check-row"><input type="checkbox" class="id-beweis"><span>Screenshot MIT Link, Datum, Name</span></label>
+<label class="check-row"><input type="checkbox" class="id-beweis"><span>Mein Original gesichert</span></label>
+<label class="check-row"><input type="checkbox" class="id-beweis"><span>Chat / Mail / Link gespeichert, nichts gelöscht</span></label></div>
+<button class="btn" style="width:100%" onclick="auswertenIdentitaet()">➔ SOFORT-PLAN ERSTELLEN</button><div id="resultIdentitaet" class="result"></div>
+<div style="margin-top:14px;background:#FFF8E1;border-left:5px solid #F2C14E;padding:14px;border-radius:12px"><b>So meldest du es richtig:</b><br>1. Plattform melden: "Gibt sich als mich aus" + "Mein Foto ohne Erlaubnis"<br>2. Bei Bankdaten: Bank anrufen, Karte sperren<br>3. Bei Betrug / Drohung: Mit Screenshots zur Polizei<br><span style="font-size:12px;color:#666">Hinweis: Keine Rechtsberatung. Handlungsempfehlung zur Beweissicherung.</span></div>
 </div>
 </div>
 
-<div class="box"><b>⚠️ Aktuelle Warnung</b><br>Dieser Bereich wird regelmäßig aktualisiert. Beispiel: Aktuell kursierende Fake-Shops, Phishing-SMS oder manipulierte Gewinnspiele. Bitte regelmäßig prüfen.</div>
-
-<h2 style="margin-top:35px" id="fragen">💬 Anfrage stellen – Sie erhalten eine persönliche Antwort</h2>
-<p>Sie haben etwas gesehen und sind unsicher? Beschreiben Sie Ihr Anliegen. Ihre Anfrage wird nicht öffentlich angezeigt. <b>Neu:</b> Die Anfrage wird jetzt als E-Mail an uns gesendet.</p>
+<div class="box"><b>⚠️ Aktuelle Warnung</b><br>Regelmäßig aktualisiert: Fake-Shops, Phishing-SMS, manipulierte Gewinnspiele.</div>
+<h2 style="margin-top:35px" id="fragen">💬 Anfrage stellen</h2>
+<p>Ihre Anfrage wird nicht öffentlich angezeigt. Sie wird als E-Mail an uns gesendet.</p>
 <form id="frageForm">
 <input id="name" placeholder="Ihr Name (optional)">
-<select id="art"><option>Fake-Shop</option><option>Fake-Profil</option><option>KI-Bild / Video</option><option>Gewinnspiel / SMS / Mail</option><option>Sonstiges</option></select>
+<select id="art"><option>Fake-Shop</option><option>Fake-Profil</option><option>KI-Bild / Video</option><option>Gewinnspiel / SMS / Mail</option><option>Mobbing / Drohung</option><option>Identitäts-Klau</option><option>Sonstiges</option></select>
 <input id="link" placeholder="Link zum Angebot (falls vorhanden)">
 <textarea id="text" placeholder="Bitte beschreiben Sie kurz, was Ihnen aufgefallen ist."></textarea>
 <button class="btn" type="submit">Anfrage per E-Mail senden</button>
 <div id="msg" style="display:none;padding:15px;border-radius:12px;margin-top:12px"></div>
-<p class="small" style="margin-top:8px">Hinweis: Es öffnet sich Ihr E-Mail-Programm. Die E-Mail geht an: info@sichererkannt.de - Bitte ersetzen Sie diese Adresse in Ihrem Code durch Ihre echte E-Mail, wenn Sie eine andere nutzen.</p>
 </form>
-
-<h2 style="margin-top:35px">📚 Lernbereich: KI, IT & Sicherheit</h2>
+<h2 style="margin-top:35px">📚 Lernbereich</h2>
 <div class="grid">
-<div class="card"><h3>Lektion 1: Fake-Angebote erkennen</h3><p>Wie Sie in wenigen Schritten prüfen, ob ein Angebot seriös wirkt – ohne technisches Vorwissen.</p></div>
-<div class="card"><h3>Lektion 2: KI-Bilder & KI-Videos erkennen</h3><p>Worauf Sie achten sollten: Hände, Augen, Hintergrund, Natur, Physik, Bewegung, Ton. Ziel ist Erkennung, nicht Erstellung.</p></div>
-<div class="card"><h3>Lektion 3: Sicher im Alltag</h3><p>Passwörter, Links und Druck-Tricks – wie Sie sich im Alltag schützen, ohne übervorsichtig zu werden.</p></div>
+<div class="card"><h3>Lektion 1: Fake-Angebote</h3><p>Wie Sie prüfen, ob ein Angebot seriös wirkt.</p></div>
+<div class="card"><h3>Lektion 2: KI-Bilder & Videos</h3><p>Echt, bearbeitet oder generiert? Hände, Augen, Natur, Physik, Bewegung, Ton.</p></div>
+<div class="card"><h3>Lektion 3: Sicher im Alltag</h3><p>Passwörter, Links und Druck-Tricks.</p></div>
 </div>
-<p style="font-size:12px;color:#777;margin-top:15px">Hinweis: Es werden ausschließlich Methoden zur Erkennung und Prävention vermittelt. Es werden keine Anleitungen zur Erstellung oder Verbesserung von Fälschungen bereitgestellt.</p>
+<p style="font-size:12px;color:#777;margin-top:15px">Hinweis: Nur Methoden zur Erkennung und Prävention. Keine Anleitungen zur Erstellung von Fälschungen.</p>
 </div>
-<footer><b>SicherErkannt – Das Original</b><br>© 2026 SicherErkannt. Alle Rechte vorbehalten.<br>Texte, Inhalte und Gestaltung sind urheberrechtlich geschützt. Das Kopieren oder Nachbauen ohne Genehmigung ist nicht gestattet.<br>Erkennen. Prüfen. Sicher fühlen.</footer>
+<footer><b>SicherErkannt – Das Original</b><br>© 2026 SicherErkannt. Alle Rechte vorbehalten.<br>Erkennen. Prüfen. Sicher fühlen.</footer>
 <script>
-function show(id){var el=document.getElementById(id); el.style.display = el.style.display==='block' ? 'none' : 'block';}
-let badCount = parseInt(localStorage.getItem('sicher_bad') || '0');
-let blocked = localStorage.getItem('sicher_blocked') === '1';
-const badWords = ['hurensohn','arschloch','wichser','fick','hure','nutt','idiot','halt die fresse','verpiss','porno','xxx','hack','ddos'];
-if(blocked){ document.getElementById('frageForm').innerHTML = '<b>Der Zugriff auf das Formular wurde gesperrt.</b><br>Bei wiederholtem Missbrauch wird der Zugriff gesperrt.'; }
-// --- HIER DEINE E-MAIL EINTRAGEN ---
-const MEINE_EMAIL = "info@sichererkannt.de";
-document.getElementById('frageForm').addEventListener('submit', function(e){
-  e.preventDefault(); if(blocked) return;
-  let text = (document.getElementById('text').value + ' ' + document.getElementById('name').value).toLowerCase();
-  if(document.getElementById('text').value.trim().length < 10){ showMsg('Bitte beschreiben Sie Ihr Anliegen in mindestens einem vollständigen Satz.','#FFF3CD'); return; }
-  let gefunden = badWords.find(w => text.includes(w));
-  if(gefunden){
-    badCount++; localStorage.setItem('sicher_bad', badCount);
-    if(badCount >= 3){ localStorage.setItem('sicher_blocked','1'); showMsg('Ihr Zugriff wurde aufgrund wiederholten Missbrauchs gesperrt.','#F8D7DA'); setTimeout(()=>location.reload(),1500); }
-    else { showMsg('Hinweis: Beleidigende Inhalte werden nicht weitergeleitet. Verbleibende Versuche: ' + (3-badCount), '#FFF3CD'); }
-    return;
-  }
-  // E-Mail an dich senden
-  let name=document.getElementById('name').value;
-  let art=document.getElementById('art').value;
-  let link=document.getElementById('link').value;
-  let txt=document.getElementById('text').value;
-  let betreff=encodeURIComponent("SicherErkannt - Spezielle Prüfung: "+art);
-  let body=encodeURIComponent("Name: "+name+"\nArt: "+art+"\nLink: "+link+"\n\nBeschreibung:\n"+txt+"\n\n---\nGesendet über SicherErkannt Webseite");
-  window.location.href="mailto:"+MEINE_EMAIL+"?subject="+betreff+"&body="+body;
-  showMsg('Danke! Ihr E-Mail-Programm wurde geöffnet. Bitte drücken Sie dort auf Senden, damit die Anfrage bei uns ankommt.','#E8F5E9');
-  document.getElementById('frageForm').reset();
-});
-function showMsg(t,bg){ let m=document.getElementById('msg'); m.style.display='block'; m.style.background=bg; m.style.color='#222'; m.innerText=t; }
-// Datei / Video
-let isVideo=false;
-document.getElementById('fileInput').addEventListener('change', function(e){
-  let f=e.target.files[0]; if(!f) return;
-  isVideo=f.type.startsWith('video/');
-  let img=document.getElementById('preview'); let vid=document.getElementById('previewVideo');
-  if(isVideo){
-    img.style.display='none'; vid.style.display='block'; vid.src=URL.createObjectURL(f);
-    document.getElementById('videoCheck').style.display='block';
-  } else {
-    vid.style.display='none'; vid.pause(); vid.src='';
-    let r=new FileReader(); r.onload=function(ev){ img.src=ev.target.result; img.style.display='block'; }; r.readAsDataURL(f);
-    document.getElementById('videoCheck').style.display='none';
-  }
-  document.getElementById('fileInfo').style.display='block';
-  document.getElementById('clearBtn').style.display='block';
-  document.getElementById('fileInfo').innerHTML="<b>Datei:</b> "+f.name+"<br><b>Typ:</b> "+(isVideo?"Video 🎥":"Bild 🖼️")+" - "+f.type+"<br><b>Größe:</b> "+(f.size/1024/1024).toFixed(2)+" MB<br><b>Letzte Änderung:</b> "+new Date(f.lastModified).toLocaleString('de-DE');
-  document.getElementById('exifInfo').innerHTML = isVideo ? "Video geladen. Bei Videos sind Metadaten oft entfernt oder verändert. Bitte zusätzlich Bewegung, Lippen und Ton prüfen." : "Bild geladen. Hinweis: Wenn das Bild per WhatsApp / Screenshot kam, sind EXIF-Daten meist entfernt. Das allein ist kein Beweis für Fälschung, aber ein Warnsignal in Kombination mit anderen Punkten.";
-});
-function clearFile(){
-  document.getElementById('fileInput').value='';
-  document.getElementById('preview').style.display='none'; document.getElementById('preview').src='';
-  let v=document.getElementById('previewVideo'); v.style.display='none'; v.pause(); v.src='';
-  document.getElementById('fileInfo').style.display='none'; document.getElementById('clearBtn').style.display='none';
-  document.getElementById('exifInfo').innerHTML="Noch keine Datei geladen.";
-  document.getElementById('videoCheck').style.display='none';
-  document.getElementById('result').style.display='none'; document.getElementById('specialBox').style.display='none';
+function show(id){var el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block';}
+function switchMod(id,btn){document.querySelectorAll('.modul').forEach(m=>m.classList.remove('active'));document.getElementById('mod-'+id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+let answers={f1:'nein',f2:'nein',f3:'nein'};
+function setQ(id,val,btn){answers[id]=val;let box=document.getElementById(id);box.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+const MEINE_EMAIL="info@sichererkannt.de";
+let badCount=parseInt(localStorage.getItem('sicher_bad')||'0');let blocked=localStorage.getItem('sicher_blocked')==='1';
+const badWords=['hurensohn','arschloch','wichser','fick','hure','nutt','idiot','halt die fresse','verpiss','porno','xxx','hack','ddos'];
+if(blocked){document.getElementById('frageForm').innerHTML='<b>Formular gesperrt.</b>';}
+document.getElementById('frageForm').addEventListener('submit',function(e){e.preventDefault();if(blocked)return;let t=(document.getElementById('text').value+' '+document.getElementById('name').value).toLowerCase();if(document.getElementById('text').value.trim().length<10){showMsg('Bitte mindestens einen vollständigen Satz schreiben.','#FFF3CD');return;}let g=badWords.find(w=>t.includes(w));if(g){badCount++;localStorage.setItem('sicher_bad',badCount);if(badCount>=3){localStorage.setItem('sicher_blocked','1');showMsg('Zugriff wegen Missbrauch gesperrt.','#F8D7DA');}else{showMsg('Beleidigende Inhalte werden nicht weitergeleitet. Versuche übrig: '+(3-badCount),'#FFF3CD');}return;}let b=encodeURIComponent("SicherErkannt - "+document.getElementById('art').value);let body=encodeURIComponent("Name: "+document.getElementById('name').value+"\nArt: "+document.getElementById('art').value+"\nLink: "+document.getElementById('link').value+"\n\n"+document.getElementById('text').value);window.location.href="mailto:"+MEINE_EMAIL+"?subject="+b+"&body="+body;showMsg('Danke! E-Mail-Programm wurde geöffnet. Bitte dort auf Senden drücken.','#E8F5E9');document.getElementById('frageForm').reset();});
+function showMsg(t,bg){let m=document.getElementById('msg');m.style.display='block';m.style.background=bg;m.style.color='#222';m.innerText=t;}
+document.getElementById('fileInput').addEventListener('change',function(e){let f=e.target.files[0];if(!f)return;let isV=f.type.startsWith('video/');let img=document.getElementById('preview');let vid=document.getElementById('previewVideo');if(isV){img.style.display='none';vid.style.display='block';vid.src=URL.createObjectURL(f);}else{vid.style.display='none';vid.pause();vid.src='';let r=new FileReader();r.onload=function(ev){img.src=ev.target.result;img.style.display='block';};r.readAsDataURL(f);}document.getElementById('fileInfo').style.display='block';document.getElementById('clearBtn').style.display='block';document.getElementById('fileInfo').innerHTML="<b>Datei:</b> "+f.name+"<br><b>Typ:</b> "+(isV?"Video":"Bild")+"<br><b>Größe:</b> "+(f.size/1024/1024).toFixed(2)+" MB<br><b>Änderung:</b> "+new Date(f.lastModified).toLocaleString('de-DE');});
+function clearFile(){document.getElementById('fileInput').value='';document.getElementById('preview').style.display='none';let v=document.getElementById('previewVideo');v.style.display='none';v.pause();v.src='';document.getElementById('fileInfo').style.display='none';document.getElementById('clearBtn').style.display='none';document.getElementById('resultBild').style.display='none';}
+function auswertenBild(){
+let live=document.getElementById('live').value;
+let q=document.getElementById('qualitaet').value;
+let q4=parseInt(document.getElementById('q4').value);
+let res=document.getElementById('resultBild');res.style.display='block';
+if(live==='ja'){res.className='result green';res.innerHTML="<h3>🟢 ECHT - Du warst selbst dabei</h3><p>Wenn du selbst dabei warst, als das Bild / Video gemacht wurde, ist es echt. Unschärfe oder komische Stellen kommen von der Kamera / Screenshot, nicht von KI. Das ist der stärkste Beweis.</p>";res.scrollIntoView({behavior:'smooth'});return;}
+let ja=0,unsicher=0,bearbeitet=0;if(answers.f1==='ja')ja++;if(answers.f1==='unsicher')unsicher++;if(answers.f2==='bearbeitet')bearbeitet++;if(answers.f2==='ja')ja++;if(answers.f3==='ja')ja++;if(answers.f3==='unsicher')unsicher++;
+let score=q4+ja*3+unsicher*1+bearbeitet*1;
+if(q==='schlecht')score=Math.max(0,score-2);if(q==='mittel')score=Math.max(0,score-1);
+let detail="<ul><li>Unmögliche Fehler: "+ja+"x, Unsicher: "+unsicher+"x, Verschönert: "+bearbeitet+"x</li>";
+if(q==='schlecht')detail+="<li>Schlechte Qualität gewählt - Unschärfe wurde nicht als KI gewertet.</li>";
+if(live==='bekannt')detail+="<li>Von vertrauter Person - spricht für Echt.</li>";
+if(q4>=4)detail+="<li>Rückwärtssuche: Auf fremden Seiten gefunden.</li>";
+detail+="</ul>";
+if(bearbeitet>0&&ja===0){res.className='result yellow';res.innerHTML="<h3>🟡 ECHT, ABER BEARBEITET</h3><p>Die Person / Der Ort gibt es wirklich. Aber das Bild wurde verschönert / verändert - z.B. Hintergrund, Haut, Himmel. Nicht komplett Fake, aber nicht mehr 100% original.</p>"+detail;}
+else if(score<=1){res.className='result green';res.innerHTML="<h3>🟢 KEINE HINWEISE AUF FÄLSCHUNG</h3><p>Score: "+score+"<br>Keine starken Fake-Zeichen. Bei schlechter Qualität ist Unschärfe normal.</p>"+detail;}
+else if(score<=4){res.className='result yellow';res.innerHTML="<h3>🟡 AUFFÄLLIGKEIT - GENAUER HINSCHAUEN</h3><p>Score: "+score+"<br>Es gibt Auffälligkeiten, aber das kann auch an der Qualität liegen. Datei nicht ungeprüft weiterverwenden.</p>"+detail;}
+else{res.className='result red';res.innerHTML="<h3>🔴 MEHRERE HINWEISE - VORSICHT</h3><p>Score: "+score+"<br>Mehrere unabhängige Hinweise, die nicht nur durch schlechte Qualität erklärbar sind. Nicht weiterleiten, spezielle Prüfung anfragen.</p>"+detail;}
+res.scrollIntoView({behavior:'smooth'});
 }
-// NEUE LOGIK: Herkunft allein macht NICHT grün! Visuelle Fehler sind entscheidend.
-function auswerten(){
-  let q1=document.getElementById('q1').value; let q4=document.getElementById('q4').value;
-  if(q1==="" || q4===""){ alert("Bitte beantworten Sie zuerst Herkunft UND Rückwärtssuche. Beides ist Pflicht für eine seriöse Prüfung."); return; }
-  let score=parseInt(q1)+parseInt(q4);
-  let vis=document.querySelectorAll('.vis:checked').length;
-  let sonstiges=document.getElementById('sonstiges').value.trim();
-  if(sonstiges.length>3) score+=2;
-  score+=vis*1.5;
-  let res=document.getElementById('result');
-  res.style.display='block';
-  document.getElementById('specialBox').style.display='block';
-  let detail="<ul>";
-  if(vis>0) detail+="<li><b>"+vis+" visuelle Auffälligkeit(en) gefunden.</b> Das ist entscheidend - selbst wenn Herkunft 'Fotograf' war, kann es KI sein.</li>";
-  if(sonstiges.length>3) detail+="<li><b>Eigene Beobachtung:</b> "+sonstiges+"</li>";
-  if(parseInt(q1)>=3) detail+="<li>Unklare Herkunft - erschwert die Prüfung.</li>";
-  if(parseInt(q4)>=4) detail+="<li>Rückwärtssuche zeigt fremde Verwendung.</li>";
-  if(vis==0 && sonstiges.length<=3) detail+="<li>Keine visuellen Auffälligkeiten angekreuzt.</li>";
-  detail+="</ul>";
-  if(vis==0 && sonstiges.length<=3 && score<=1){ res.className='result green'; res.innerHTML="<h3>🟢 ERGEBNIS: Keine wesentlichen Auffälligkeiten</h3><p>Score: "+score.toFixed(1)+" / 14<br>Keine visuellen Fehler gefunden. Das spricht für ein Original, ist aber kein Beweis. Bei wichtigen Entscheidungen: spezielle Prüfung.</p>"+detail; }
-  else if(score<=4){ res.className='result yellow'; res.innerHTML="<h3>🟡 ERGEBNIS: Auffälligkeiten - Weitere Prüfung empfohlen</h3><p>Score: "+score.toFixed(1)+" / 14<br>Es wurden Auffälligkeiten festgestellt. Datei nicht ungeprüft weiterverwenden. Begründung: Herkunft allein reicht nicht - visuelle Prüfung ist entscheidend.</p>"+detail; }
-  else { res.className='result red'; res.innerHTML="<h3>🔴 ERGEBNIS: Hohe Auffälligkeit - Vorsicht</h3><p>Score: "+score.toFixed(1)+" / 14<br>Mehrere Warnsignale. Datei nicht weiterverwenden, nicht weiterleiten und spezielle Detail-Prüfung anfragen.</p>"+detail; }
-  res.scrollIntoView({behavior:'smooth'});
+function auswertenEinfach(ids,resultId){
+let parts=ids.split(',');let s=0;parts.forEach(id=>{s+=parseInt(document.getElementById(id).value);});
+let res=document.getElementById(resultId);res.style.display='block';
+if(s<=1){res.className='result green';res.innerHTML="<h3>🟢 Keine wesentlichen Auffälligkeiten</h3><p>Score: "+s+"<br>Keine starken Hinweise. Trotzdem vorsichtig bleiben.</p>";}
+else if(s<=6){res.className='result yellow';res.innerHTML="<h3>🟡 Auffälligkeiten - Genauer hinschauen</h3><p>Score: "+s+"<br>Es gibt Auffälligkeiten. Nicht ungeprüft vertrauen. Beweise sichern und ggf. spezielle Prüfung anfragen.</p>";}
+else{res.className='result red';res.innerHTML="<h3>🔴 Hohe Auffälligkeit - Vorsicht</h3><p>Score: "+s+"<br>Mehrere klare Warnsignale. Nicht antworten, nicht klicken, nicht zahlen. Beweise sichern und melden.</p>";}
+res.scrollIntoView({behavior:'smooth'});
+}
+function auswertenMobbing(){
+let s=parseInt(document.getElementById('mob1').value)+parseInt(document.getElementById('mob2').value)+parseInt(document.getElementById('mob3').value);
+let res=document.getElementById('resultMobbing');res.style.display='block';
+let plan="<ul><li><b>1. Nichts löschen</b> - Screenshots mit Datum + Name sichern.</li><li><b>2. Blockieren + Melden</b> - Profil bei der Plattform melden.</li><li><b>3. Mit Vertrauensperson sprechen</b> - Nicht alleine tragen.</li>";
+if(s>=6)plan+="<li><b>4. Polizei / Schule / Arbeitgeber</b> - Bei Drohung / Erpressung / Fake-Bildern sofort melden.</li>";
+plan+="</ul>";
+if(s<=3){res.className='result yellow';res.innerHTML="<h3>🟡 Mobbing / Angriff erkannt - Jetzt handeln</h3><p>Bitte nimm das ernst. Beweise sichern, blockieren, melden.</p>"+plan;}
+else{res.className='result red';res.innerHTML="<h3>🔴 Ernstfall - Sofort-Plan befolgen</h3><p>Wiederholt / Drohung / Fake-Bilder. Bitte sofort alle Schritte oben machen + Vertrauensperson + Polizei / Schule informieren.</p>"+plan;}
+res.scrollIntoView({behavior:'smooth'});
+}
+function auswertenIdentitaet(){
+let punkte=0;document.querySelectorAll('.id-check:checked').forEach(c=>punkte+=parseInt(c.dataset.punkte));
+punkte+=parseInt(document.getElementById('id-wo').value);
+let bew=document.querySelectorAll('.id-beweis:checked').length;
+let res=document.getElementById('resultIdentitaet');res.style.display='block';
+let plan="<ul><li><b>1. Beweise sichern</b> - Screenshot mit Link + Datum + Name. Original behalten. Nichts löschen.</li>";
+if(document.querySelector('.id-check[data-punkte=\"5\"]:checked'))plan+="<li><b>2. Bank SOFORT anrufen</b> - Karte sperren lassen.</li>";
+if(document.querySelector('.id-check[data-punkte=\"4\"]:checked'))plan+="<li><b>3. Passwort ändern + 2-Faktor anmachen</b> + Ausweis bei Polizei / Bürgeramt melden.</li>";
+plan+="<li><b>4. Melden:</b> Profil melden: 'Gibt sich als mich aus' + 'Mein Foto ohne Erlaubnis'.</li>";
+if(punkte>=7)plan+="<li><b>5. Polizei:</b> Mit allen Screenshots Anzeige wegen Identitätsdiebstahl / Betrug.</li>";
+else plan+="<li><b>5. Beobachten:</b> Melden + beobachten. Bei Geld / Drohung sofort Polizei.</li>";
+if(bew<2)plan+="<li style='color:#DC2626'><b>⚠️ Achtung:</b> Noch nicht genug Beweise gesichert. Mach das JETZT, bevor es gelöscht wird.</li>";
+plan+="</ul>";
+if(punkte<=3){res.className='result yellow';res.innerHTML="<h3>🟡 Auffälligkeit - Handeln, aber ruhig bleiben</h3><p>Etwas wurde benutzt. Beweise sichern + melden.</p>"+plan;}
+else if(punkte<=8){res.className='result orange';res.innerHTML="<h3>🟠 Identitäts-Klau - Sofort-Plan befolgen</h3><p>Mehrere Daten betroffen. Alle Schritte oben abarbeiten.</p>"+plan;}
+else{res.className='result red';res.innerHTML="<h3>🔴 Schwerer Identitäts- & Daten-Klau - Sofort handeln</h3><p>Bankdaten / Ausweis / Account betroffen. Sofort: Bank, Passwörter, Polizei.</p>"+plan;}
+res.scrollIntoView({behavior:'smooth'});
 }
 </script>
 </body>
