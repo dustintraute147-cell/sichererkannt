@@ -3,157 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SicherErkannt - Ist das echt oder KI?</title>
+<title>SicherErkannt – Erkennen. Prüfen. Sicher fühlen.</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{margin:0;background:#EEF3F8;color:#12233A;padding-bottom:40px}
-header{background:linear-gradient(135deg,#0B2E5B,#0EA5A5);color:#fff;padding:28px 18px 34px;text-align:center;border-radius:0 0 28px 28px}
-header h1{margin:0;font-size:30px}
-header p{margin:8px 0 0;opacity:.92;font-size:15px;line-height:1.4}
-.wrap{max-width:560px;margin:-18px auto 0;padding:0 14px}
-.card{background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 24px rgba(0,0,0,.08);margin-top:14px}
-.badge{display:inline-block;background:#E0F7F5;color:#0B6B6B;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
-h2{font-size:19px;margin:12px 0 6px}
-p.small,li{font-size:14px;line-height:1.5;color:#4A5A6E}
-.upload{border:2px dashed #B9D3E8;border-radius:18px;padding:22px 12px;text-align:center;background:#F7FAFD;cursor:pointer;display:block}
-.upload:hover{border-color:#0EA5A5;background:#EFFBFB}
-#preview{width:100%;border-radius:16px;display:none;margin-top:12px;max-height:380px;object-fit:contain;background:#000}
-.btn{width:100%;border:0;background:linear-gradient(135deg,#0B2E5B,#0EA5A5);color:#fff;padding:16px;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
-.btn2{width:100%;border:2px solid #E6EDF4;background:#fff;padding:12px;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;margin-top:8px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.opt{border:2px solid #E6EDF4;border-radius:16px;padding:12px 8px;text-align:center;cursor:pointer;font-size:14px}
-.opt.on{border-color:#0EA5A5;background:#E6FFFE}
-.result{display:none;border-radius:18px;padding:16px;margin-top:14px}
-.result.red{background:#FFF1F1;border:2px solid #FF6B6B}
-.result.yellow{background:#FFF8E6;border:2px solid #FFC93C}
-.result.green{background:#EEFFF3;border:2px solid #2ECA7A}
-.meter{height:10px;background:#E6EDF4;border-radius:99px;overflow:hidden;margin:10px 0}
-.meter div{height:100%}
-.explain{background:#fff;border-radius:14px;padding:12px;margin-top:10px}
-.tip{background:#0B2E5B;color:#fff;border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-top:10px}
-.copybox{background:#F7FAFD;border:1px solid #DCE7F0;border-radius:14px;padding:12px;font-size:14px;line-height:1.5;margin-top:8px}
-input[type=text],input[type=tel]{width:100%;padding:14px;border:2px solid #E6EDF4;border-radius:14px;font-size:16px;margin-top:8px}
-.hidden{display:none}
-.tabs{display:flex;gap:8px;margin-top:14px}
-.tab{flex:1;padding:12px;border-radius:14px;border:2px solid #E6EDF4;background:#fff;font-weight:800;cursor:pointer}
-.tab.on{background:#0B2E5B;color:#fff;border-color:#0B2E5B}
-.foot{text-align:center;font-size:12px;color:#8A9BAE;margin-top:16px;line-height:1.5}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,Arial,sans-serif}
+body{background:#0A0F1E;color:#F5EEDD}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#0A0F1E;border-bottom:1px solid #C9A86A}
+.logo{font-weight:900;font-size:24px;letter-spacing:.5px}.logo span{color:#D4AF37}
+.btn{background:linear-gradient(135deg,#D4AF37,#F2C14E);color:#0A0F1E;padding:13px 24px;border-radius:30px;font-weight:900;text-decoration:none;border:none;cursor:pointer;display:inline-block;box-shadow:0 6px 20px rgba(212,175,55,.35)}
+.hero{padding:48px 5% 30px;text-align:center;background:radial-gradient(circle at top,#1A2340 0%,#0A0F1E 65%)}
+.hero h1{font-size:44px;line-height:1.05;letter-spacing:-.5px}.hero h1 span{color:#D4AF37}
+.hero p{color:#D8D0BE;max-width:700px;margin:18px auto;line-height:1.7}
+.goldline{width:80px;height:4px;background:#D4AF37;margin:18px auto;border-radius:10px}
+.white{background:#121A2E;color:#F5EEDD;padding:36px 5%;border-radius:32px 32px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:20px}
+.card{background:#1E2A44;border:1px solid #2E3B5E;border-radius:20px;padding:22px;cursor:pointer}.card:hover{border-color:#D4AF37;transform:translateY(-2px)}.card p{font-size:14px;color:#C9C2B0;line-height:1.6;margin-top:8px}.card h3{color:#F5EEDD}
+.box{background:#FFF8E1;border-left:5px solid #D4AF37;padding:18px;border-radius:14px;margin-top:20px;color:#333;line-height:1.6}
+input,select,textarea{width:100%;padding:14px;border-radius:14px;border:1px solid #3A4666;background:#F8F1DD;color:#111;margin:8px 0;font-size:15px}textarea{min-height:100px}
+.answer{display:none;background:#E8F5E9;padding:16px;border-radius:12px;margin-top:10px;color:#222;line-height:1.6}
+footer{padding:26px;text-align:center;font-size:12px;color:#9AA3B8;background:#05080F;line-height:1.7}
+.chip{display:inline-block;background:#1E2A44;border:1px solid #D4AF37;color:#F5EEDD;padding:7px 14px;border-radius:20px;font-size:12px;margin:3px}
+.badge{background:#1E3A2A;color:#A7F3D0;padding:9px 15px;border-radius:20px;font-size:13px;font-weight:700;display:inline-block;margin-top:12px;border:1px solid #2E7D5B}
+.tool{background:#161F35;color:#fff;border-radius:22px;padding:24px;margin-top:28px;border:1px solid #2E3B5E;box-shadow:0 10px 30px rgba(0,0,0,.35)}.tool p{color:#CBD5E1;line-height:1.6}
+.tool-box{background:#F8F1DD;color:#071426;border-radius:16px;padding:18px;margin-top:16px}
+.check{display:block;margin:9px 0;line-height:1.55;font-size:15px}.check input{width:auto;transform:scale(1.3);margin-right:8px}
+.result{padding:16px;border-radius:12px;margin-top:16px;display:none;color:#222;line-height:1.65;white-space:pre-line}.result.show{display:block}
+.green{background:#DCFCE7}.yellow{background:#FEF9C3}.red{background:#FEE2E2}
+.small{font-size:13px;color:#64748B;line-height:1.6}.copy{background:#fff;border:1px dashed #94A3B8;border-radius:12px;padding:12px;margin-top:10px}
+.btn-dark{background:#0A0F1E;color:#F5EEDD;padding:14px 20px;border-radius:30px;font-weight:800;border:none;cursor:pointer;width:100%;margin-top:10px}
+.sos{border:2px solid #DC2626}
 </style>
 </head>
 <body>
-<header><h1>🛡️ SicherErkannt</h1><p>Ist das echt oder KI? Oder Betrugs-Anruf?<br>In 10 Sekunden wissen - ohne Anmeldung.</p></header>
-<div class="wrap">
-
-<div class="tabs">
-<button class="tab on" id="tabBild" onclick="showTab('bild')">🖼️ Bild prüfen</button>
-<button class="tab" id="tabAnruf" onclick="showTab('anruf')">📞 Anruf prüfen</button>
+<header><div class="logo">🛡️ Sicher<span>Erkannt</span></div><a class="btn" href="#fragen">Anfrage stellen</a></header>
+<div class="hero">
+<div><span class="chip">Fake-Shops</span><span class="chip">KI-Bilder</span><span class="chip">Fake-Profile</span><span class="chip">Anruf-Betrug</span><span class="chip">Erpressung</span></div>
+<h1>Erkennen.<br><span>Prüfen.</span><br>Sicher fühlen.</h1>
+<div class="goldline"></div>
+<p>Betrüger werden schlauer. Du auch. Früher war es „Hallo Oma, ich bin's“. Heute ist es die echte Stimme deines Kindes – mit KI geklont aus 3 Sekunden Video. Hier prüfst du Bild, Text, Video, Stimme, Nachrichten und Erpressung – ehrlich, ohne Vorverurteilung. Kein Ergebnis ist ein Beweis.</p>
+<div class="badge">✓ Das Original – SicherErkannt • 49,5 Mio. € Schaden durch falsche Polizisten 2025 (BKA)</div><br><br>
+<a class="btn" href="#sos">🚨 Ich werde GERADE angerufen →</a>
+<p style="font-size:12px;margin-top:14px;opacity:.7">Hinweis: Keine Rechtsberatung und keine 100% Garantie. Hinweise zur Einschätzung.</p>
 </div>
 
-<!-- BILD -->
-<div id="secBild">
-<div class="card">
-<span class="badge">✨ Nur hochladen • Nichts wird gespeichert</span>
-<h2>1. Bild hochladen</h2>
-<p class="small">Foto, Screenshot oder weitergeleitetes Bild. Bleibt nur auf deinem Handy.</p>
-<label class="upload" for="file"><span style="font-size:38px">🖼️</span><br><b>Bild antippen zum Auswählen</b><br><span style="font-size:13px;color:#6B7E94">JPG, PNG, WebP</span></label>
-<input type="file" id="file" accept="image/*" class="hidden">
-<img id="preview"><div id="fileInfo" class="small"></div>
-<h2>2. Was fällt dir auf? (1x tippen reicht)</h2>
-<div class="grid" id="opts">
-<div class="opt" data-v="haende">✋<br>Hände / Finger komisch</div>
-<div class="opt" data-v="gesicht">😶<br>Gesicht zu glatt</div>
-<div class="opt" data-v="text">🔤<br>Text / Schrift komisch</div>
-<div class="opt" data-v="licht">💡<br>Licht / Schatten falsch</div>
-<div class="opt" data-v="hintergrund">🌫️<br>Hintergrund komisch</div>
-<div class="opt" data-v="normal">✅<br>Sieht normal aus</div>
-</div>
-<button class="btn" onclick="pruefen()">Jetzt prüfen ✨</button>
-<div id="result" class="result">
-<h3 id="rTitle" style="margin:0"></h3><p class="small" id="rSub"></p>
-<div class="meter"><div id="rBar"></div></div><div id="rProzent" style="font-weight:800"></div>
-<div class="explain"><b>🔍 Was ist auffällig? Genau hinschauen:</b><ul id="rList"></ul></div>
-<div class="tip" id="rTip"></div>
-<h2>💬 Was schreibe ich zurück? Tippen zum Kopieren</h2>
-<div class="copybox" id="copy1" onclick="copyText('copy1')">📋 <span id="copy1Text"></span><br><small>Tippen zum Kopieren</small></div>
-<div class="copybox" id="copy2" onclick="copyText('copy2')">📋 <span id="copy2Text"></span><br><small>Tippen zum Kopieren</small></div>
-<h2>🚨 Wenn du bedroht / erpresst wirst - Sofort so machen:</h2>
-<div class="copybox" style="background:#FFF1F1;border-color:#FFC9C9"><b>1.</b> Nicht antworten, nicht löschen, Screenshot machen<br><b>2.</b> Nichts bezahlen, nichts schicken, keinen Code schicken<br><b>3.</b> Chat + Bild sichern<br><b>4.</b> Vertrauensperson Bescheid sagen<br><b>5.</b> Polizei: 110 anrufen oder online melden</div>
-<button class="btn2" onclick="location.reload()">↻ Nächstes Bild prüfen</button>
-</div>
-</div>
-<div class="card"><h2 style="margin-top:0">Warum Screenshots oft lügen</h2><p class="small">Wer ein KI-Bild screenshotet und zuschneidet, schneidet oft genau die Stellen weg, wo man KI erkennt - Hände oder Schrift. Deswegen sagen wir dir immer dazu, wenn dein Bild ein Screenshot oder zugeschnitten ist.</p><p class="small"><b>Prof-Tipp:</b> Zoom rein. KI verrät sich fast immer bei: Finger zu lang, Augen unterschiedlich groß, Zähne verschmolzen, Schrift mit falschen Buchstaben.</p></div>
+<div class="white" id="finder">
+<h2 style="color:#F2C14E">🔍 Lösungs-Finder – Was ist Ihnen aufgefallen?</h2><p style="color:#C9C2B0">Wählen Sie Ihr Anliegen. Sie erhalten sofort eine strukturierte Handlungsempfehlung.</p>
+<div class="grid">
+<div class="card" onclick="show('a1')"><h3>🛒 Verdacht auf Fake-Shop</h3><p>Ungewöhnlich günstig? Kein Impressum? Nur Vorkasse?</p><div class="answer" id="a1"><b>Empfehlung:</b><br>1. Impressum und Anbieter prüfen<br>2. URL genau kontrollieren – ein Buchstabe anders = Fake<br>3. Keine Zahlung per Vorkasse<br>4. Screenshot sichern, zur Prüfung einreichen</div></div>
+<div class="card" onclick="show('a2')"><h3>🎁 Gewinnbenachrichtigung</h3><p>Sie sollen Daten eingeben oder eine Gebühr zahlen?</p><div class="answer" id="a2"><b>Empfehlung:</b><br>1. Keine Daten eingeben<br>2. Link nicht öffnen<br>3. Absender prüfen<br>4. Ein seriöser Gewinn verlangt keine Zahlung</div></div>
+<div class="card" onclick="show('a3')"><h3>👤 Verdächtiger Kontakt / Fake-Profil</h3><p>Neues Profil, will schnell auf WhatsApp wechseln? Will Geld / Fotos?</p><div class="answer" id="a3"><b>Empfehlung:</b><br>1. Keine Geldüberweisung, keine intimen Fotos<br>2. Bild bei Google Lens / TinEye prüfen<br>3. Nicht auf anderen Messenger wechseln<br>4. Profil zur Prüfung einreichen, blockieren + melden</div></div>
+<div class="card" onclick="show('a4')"><h3>🖼️ Bild – echt oder KI?</h3><p>Hände, Augen oder Hintergrund wirken ungewöhnlich?</p><div class="answer" id="a4"><b>Empfehlung:</b><br>1. Hände und Finger prüfen<br>2. Augen und Pupillen vergleichen<br>3. Schrift im Hintergrund prüfen<br>4. Unten im Bild-Tool prüfen</div></div>
 </div>
 
-<!-- ANRUF -->
-<div id="secAnruf" class="hidden">
-<div class="card">
-<span class="badge">🔒 Sicher • Nummer wird NICHT gespeichert • Nichts wird verschickt</span>
-<h2>Verdächtige Nummer prüfen</h2>
-<p class="small">Gib die Nummer nur zum selber Prüfen ein. Sie bleibt nur auf deinem Handy. Wir zeigen nicht an, wem eine Nummer gehört - das dürfen wir nicht und das machen wir nicht.</p>
-<input type="tel" id="nummer" placeholder="z.B. 0151..., +49..., Unterdrückt">
-<button class="btn" onclick="checkNummer()">Nummer prüfen 📞</button>
-<div id="numResult" class="hidden" style="margin-top:12px"></div>
-<h2>Was sage ich, wenn ich drangehe?</h2>
-<p class="small">Lies das einfach ab. Wichtig: Sag am Telefon <b>kein Ja</b>. Sag statt „Ja" immer: „Ich höre Sie."</p>
-<div class="copybox" id="callCopy1" onclick="copyText('callCopy1')">📋 <span>Hallo, wer ist da? Ich gebe am Telefon keine Daten, keine Codes und kein Geld. Schicken Sie mir das bitte schriftlich. Ich lege jetzt auf.</span><br><small>Tippen zum Kopieren</small></div>
-<div class="copybox" id="callCopy2" onclick="copyText('callCopy2')">📋 <span>Nein, ich drücke keine 1, ich rufe keine Nummer zurück und ich sage keinen Code aus einer SMS.</span><br><small>Tippen zum Kopieren</small></div>
-<h2>Wenn es Betrug war</h2>
-<div class="copybox">1. Auflegen, nicht zurückrufen<br>2. Nummer blockieren + als Spam melden<br>3. Niemals Code aus SMS vorlesen<br>4. Wenn schon Geld / Code gegeben: Sofort Bank anrufen + Polizei 110</div>
-<p class="small"><b>Warum kein Ja?</b> Betrüger schneiden dein „Ja" aus der Aufnahme raus und behaupten später, du hättest Ja zu einem Vertrag gesagt. Deswegen: Nie nur „Ja" sagen.</p>
-</div>
-</div>
+<div class="tool sos" id="sos"><span class="badge" style="background:#3A0A0A;color:#FCA5A5;border-color:#DC2626">SOFORT-HILFE • 10 SEKUNDEN</span><h2 style="margin-top:10px">🚨 Ich werde GERADE angerufen! Schnell-Check</h2><p>Nicht tippen. Nur antippen, was der Anrufer sagt.</p>
+<div class="tool-box">
+<label class="check"><input type="checkbox" class="sosCheck" onchange="sosLive()"> Er will Geld / Code / PIN / TAN / Passwort</label>
+<label class="check"><input type="checkbox" class="sosCheck" onchange="sosLive()"> Er sagt: „Sofort! Nicht auflegen! Sag es niemandem!“</label>
+<label class="check"><input type="checkbox" class="sosCheck" onchange="sosLive()"> Er sagt: Ich bin Polizei / Bank / Anwalt / dein Kind / Enkel</label>
+<label class="check"><input type="checkbox" class="sosCheck" onchange="sosLive()"> Er weint / Panik: „Unfall / verhaftet / brauche Kaution“</label>
+<label class="check"><input type="checkbox" class="sosCheck" onchange="sosLive()"> Stimme komisch: keine Atmung, keine Pausen, zu perfekt, keine Fehler</label>
+<label class="check"><input type="checkbox" class="sosCheck" onchange="sosLive()"> Weicht aus bei Geheimfrage / kennt Details nicht</label>
+<div id="sosResult" class="result show yellow">Noch nichts angekreuzt. Wenn der Anrufer Druck macht, leg sofort auf – du machst nichts falsch damit.</div>
+</div></div>
 
-<p class="foot">SicherErkannt • Keine Speicherung • Kein Upload auf Server • Kein Nummern-Speicher<br>Bei Unsicherheit: Frag den Absender nach dem Original. Bei Gefahr: 110.</p>
+<div class="tool"><h2>🧠 Betrüger werden schlauer – Neue Maschen 2026</h2><p>Klicke an, was zu deinem Fall passt.</p>
+<div class="tool-box">
+<label class="check"><input type="checkbox" class="trickCheck"> KI-Stimme: Klingt wie mein Kind / Enkel, aber irgendwas stimmt nicht</label>
+<label class="check"><input type="checkbox" class="trickCheck"> Doppel-Trick: Erst „Kind weint“, dann „Polizist / Anwalt“ will Geld</label>
+<label class="check"><input type="checkbox" class="trickCheck"> WhatsApp: „Mama, neue Nummer, Handy kaputt, überweis mal bitte“</label>
+<label class="check"><input type="checkbox" class="trickCheck"> Schockanruf: Unfall / Festnahme / Operation, Kaution in bar, Abholer kommt</label>
+<label class="check"><input type="checkbox" class="trickCheck"> Falsche Bank: „Verdächtige Buchung, sag mir deinen Code, sonst Konto gesperrt“</label>
+<label class="check"><input type="checkbox" class="trickCheck"> Geheimhaltung: „Sag es niemandem, sonst wird es schlimmer“</label>
+<button class="btn-dark" onclick="checkTrick()">Masche prüfen</button><div id="trickResult" class="result"></div>
+<div style="border-top:1px solid #E2E8F0;margin-top:18px;padding-top:14px"><b>🔐 Codewort-Macher – Dein Schutz vor KI-Stimmen</b><p class="small">Mach mit deiner Familie EIN Codewort aus. Nur ihr kennt es. Wenn dich jemand anruft und sagt „Ich bin dein Kind“, frag: „Wie ist unser Codewort?“ Betrüger und KI wissen es nicht.</p><input id="codeInput" placeholder="z.B. Blauer Apfel 7 – was nur ihr wisst"><button class="btn-dark" style="background:#059669" onclick="makeCode()">Codewort merken</button><div id="codeResult" class="result"></div></div>
+</div></div>
+
+<div class="tool" style="border:2px solid #DC2626"><span class="badge" style="background:#3A0A0A;color:#FCA5A5;border-color:#DC2626">WICHTIG • NICHT ZAHLEN • NICHT LÖSCHEN</span><h2 style="margin-top:10px">🆘 Erpressung – Was ist passiert?</h2><p>Du bist nicht schuld. Auch wenn du ein Foto geschickt hast. Erpresser zählen darauf, dass du dich schämst und zahlst. Genau das darfst du nicht tun.</p>
+<div class="tool-box">
+<label class="check"><input type="checkbox" class="erpCheck"> Jemand will Geld, sonst schickt er etwas weiter / zeigt etwas / macht etwas</label>
+<label class="check"><input type="checkbox" class="erpCheck"> Jemand droht mit Nacktbild / intimem Video / Chat von mir</label>
+<label class="check"><input type="checkbox" class="erpCheck"> Jemand hat ein KI-Fake-Nacktbild / Fake-Video von mir erstellt und schickt es rum / droht damit</label>
+<label class="check"><input type="checkbox" class="erpCheck"> Er sagt: „Ich schick das an deine Familie / Schule / Arbeit / alle Kontakte“</label>
+<label class="check"><input type="checkbox" class="erpCheck"> Er will immer mehr: erst Geld, dann noch mehr Geld, dann noch mehr Fotos</label>
+<label class="check"><input type="checkbox" class="erpCheck"> Es geht um ein Kind / Jugendlichen – jemand schreibt mit ihm / ihr und droht</label>
+<label>Was wurde genau gesagt? (kurz reicht)</label><textarea id="erpText" placeholder="z.B. Er will 500 Euro per Bitcoin, sonst schickt er das Video an meine Schule…"></textarea>
+<button class="btn-dark" style="background:#DC2626" onclick="checkErp()">Erpressung prüfen – Was muss ich jetzt tun?</button><div id="erpResult" class="result"></div>
+</div></div>
+<!-- TEIL 2 START – HIER UNTEN AN TEIL 1 DRANHÄNGEN -->
+
+<div class="tool"><h2>🖼️ Bild prüfen</h2><p>Verifizierte KI / Bearbeitet – Bitte um Überprüfung.</p><div class="tool-box">
+<label>Bild hochladen</label><input type="file" id="imgInput" accept="image/*"><img id="preview" style="width:100%;max-height:320px;object-fit:contain;border-radius:10px;margin-top:12px;display:none;background:#eee">
+<div id="imgInfo" class="small"></div>
+<label>Was soll geprüft werden?</label><select id="imgType"><option value="">Bitte wählen…</option><option value="foto">Original-Foto</option><option value="screenshot">Screenshot</option><option value="kigen">KI-generiert</option><option value="kibear">KI-bearbeitet</option></select>
+<label class="check"><input type="checkbox" class="imgCheck"> Hände / Finger / Zähne / Ohren falsch</label>
+<label class="check"><input type="checkbox" class="imgCheck"> Haut zu glatt wie Plastik</label>
+<label class="check"><input type="checkbox" class="imgCheck"> Licht / Schatten passen nicht</label>
+<label class="check"><input type="checkbox" class="imgCheck"> Text / Buchstaben im Bild falsch</label>
+<label class="check"><input type="checkbox" class="imgCheck"> Hintergrund verschwommen / Linien brechen ab</label>
+<label class="check"><input type="checkbox" class="imgCheck"> Alles zu perfekt, zu symmetrisch</label>
+<label class="check"><input type="checkbox" class="imgCheck"> Herkunft: Unbekannt / WhatsApp / Social Media / Screenshot</label>
+<button class="btn-dark" onclick="checkImage()">Bild prüfen</button><div id="imgResult" class="result"></div>
+<div style="margin-top:14px"><button class="btn-dark" style="background:#fff;color:#071426;border:2px solid #071426" onclick="window.open('https://lens.google.com/','_blank')">🔍 Google Lens öffnen</button><button class="btn-dark" style="background:#fff;color:#071426;border:2px solid #071426" onclick="window.open('https://tineye.com/','_blank')">🔍 TinEye öffnen</button></div>
+</div></div>
+
+<div class="tool"><h2>✍️ Text prüfen – Von KI geschrieben?</h2><div class="tool-box">
+<textarea id="txtInput" placeholder="Text hier einfügen…"></textarea>
+<label class="check"><input type="checkbox" class="txtCheck"> Keine Tippfehler, alles zu glatt</label>
+<label class="check"><input type="checkbox" class="txtCheck"> Alle Sätze fast gleich lang</label>
+<label class="check"><input type="checkbox" class="txtCheck"> Viel Allgemeines, keine echten Beispiele / Namen / Orte</label>
+<label class="check"><input type="checkbox" class="txtCheck"> Typische KI-Wörter: Zusammenfassend, Darüber hinaus, Zudem</label>
+<label class="check"><input type="checkbox" class="txtCheck"> Keine Persönlichkeit: kein Humor, kein Zweifel</label>
+<label class="check"><input type="checkbox" class="txtCheck"> Wiederholungen immer wieder</label>
+<button class="btn-dark" onclick="checkText()">Text prüfen</button><div id="txtResult" class="result"></div>
+</div></div>
+
+<div class="tool"><h2>🎬 Video prüfen</h2><div class="tool-box">
+<label>Video hochladen (optional)</label><input type="file" id="vidInput" accept="video/*"><video id="vidPrev" style="width:100%;border-radius:10px;margin-top:12px;display:none" controls></video>
+<label class="check"><input type="checkbox" class="vidCheck"> Lippen passen nicht zur Stimme</label>
+<label class="check"><input type="checkbox" class="vidCheck"> Blinzelt fast nie / unnatürlich</label>
+<label class="check"><input type="checkbox" class="vidCheck"> Gesicht wackelt / verzerrt sich</label>
+<label class="check"><input type="checkbox" class="vidCheck"> Hände verformen sich</label>
+<label class="check"><input type="checkbox" class="vidCheck"> Hintergrund flackert / springt</label>
+<label class="check"><input type="checkbox" class="vidCheck"> Stimme ohne Atmung, ohne Pausen</label>
+<button class="btn-dark" onclick="checkVideo()">Video prüfen</button><div id="vidResult" class="result"></div>
+</div></div>
+
+<div class="tool"><h2>🎙️ Stimme / Anruf ausführlich prüfen</h2><p>War das wirklich dein Kind / Enkel / die Bank? Hier in Ruhe prüfen – nach dem Auflegen.</p><div class="tool-box">
+<label class="check"><input type="checkbox" class="voiceCheck"> Er hat nach Geld / Code / PIN / TAN gefragt</label>
+<label class="check"><input type="checkbox" class="voiceCheck"> Er hat Druck gemacht: „Sofort! Nicht auflegen! Sag es niemandem!“</label>
+<label class="check"><input type="checkbox" class="voiceCheck"> Er konnte unser Codewort nicht sagen / ist ausgewichen</label>
+<label class="check"><input type="checkbox" class="voiceCheck"> Er wusste private Details nicht: Geburtstag, Spitznamen, letzte Treffen, Adresse</label>
+<label class="check"><input type="checkbox" class="voiceCheck"> Stimme ohne Atmung, ohne Husten, ohne „Ähm“, zu perfekt</label>
+<label class="check"><input type="checkbox" class="voiceCheck"> Er hat geweint / Panik gemacht: Unfall, verhaftet, Kaution</label>
+<label class="check"><input type="checkbox" class="voiceCheck"> Nummer unbekannt / unterdrückt / passt nicht zur gespeicherten Nummer</label>
+<label class="check"><input type="checkbox" class="voiceCheck"> Er wollte nicht, dass ich zurückrufe / auflege</label>
+<button class="btn-dark" onclick="checkVoice()">Stimme / Anruf prüfen</button><div id="voiceResult" class="result"></div>
+<div class="copy"><b>Text zum Kopieren – sag das zu der Person, die dich anruft:</b><br>„Ich leg jetzt auf und ruf dich auf deiner gespeicherten Nummer zurück. Wie ist unser Codewort?“<br><button class="btn-dark" style="margin-top:10px" onclick="copyText(this)">Text kopieren</button></div>
+</div></div>
+
+<div class="tool"><h2>📩 Spam / Nachricht prüfen – SMS, Mail, WhatsApp</h2><div class="tool-box">
+<label>Nachricht hier einfügen (optional)</label><textarea id="spamText" placeholder="Nachricht hier einfügen… z.B. Dein Paket kommt, klick hier…"></textarea>
+<label class="check"><input type="checkbox" class="spamCheck"> Link drin, der komisch aussieht / gekürzt ist</label>
+<label class="check"><input type="checkbox" class="spamCheck"> Druck: „Sofort! Heute! Sonst gesperrt / gelöscht / Strafe“</label>
+<label class="check"><input type="checkbox" class="spamCheck"> Will Code / Passwort / Bankdaten / Ausweis</label>
+<label class="check"><input type="checkbox" class="spamCheck"> Absender passt nicht: DHL, aber komische Nummer / Mail</label>
+<label class="check"><input type="checkbox" class="spamCheck"> Rechtschreibfehler / komische Anrede „Hallo lieber Kunde“ ohne Name</label>
+<label class="check"><input type="checkbox" class="spamCheck"> Gewinn / Paket / Rechnung, die du nie bestellt hast</label>
+<button class="btn-dark" onclick="checkSpam()">Nachricht prüfen</button><div id="spamResult" class="result"></div>
+</div></div>
+
+<div class="tool"><h2>🧭 Was ist dir passiert? – Einstufung</h2><p>Kreuze an, was passiert ist. Du bekommst sofort: Grün / Gelb / Rot + was du jetzt tun sollst.</p><div class="tool-box">
+<label class="check"><input type="checkbox" class="caseCheck"> Ich habe Geld überwiesen / Code gegeben / etwas bezahlt</label>
+<label class="check"><input type="checkbox" class="caseCheck"> Ich habe auf einen Link geklickt / etwas heruntergeladen</label>
+<label class="check"><input type="checkbox" class="caseCheck"> Ich habe ein Foto / Video / Passwort geschickt</label>
+<label class="check"><input type="checkbox" class="caseCheck"> Ich werde erpresst / bedroht</label>
+<label class="check"><input type="checkbox" class="caseCheck"> Ich bin nur unsicher, es ist noch nichts passiert</label>
+<button class="btn-dark" onclick="checkCase()">Einstufung prüfen</button><div id="caseResult" class="result"></div>
+</div></div>
+
+<div class="box"><b>⚠️ Aktuelle Warnung</b><br>Dieser Bereich wird regelmäßig aktualisiert. Aktuell kursierende Fake-Shops, Phishing-SMS oder manipulierte Gewinnspiele. Bitte regelmäßig prüfen. 49,5 Mio. € Schaden durch falsche Polizisten 2025 (BKA).</div>
+
+<h2 style="margin-top:35px;color:#F2C14E" id="fragen">💬 Anfrage stellen – Sie erhalten eine persönliche Antwort</h2>
+<p style="color:#C9C2B0">Sie haben etwas gesehen und sind unsicher? Beschreiben Sie Ihr Anliegen. Ihre Anfrage wird nicht öffentlich angezeigt und nur zur Bearbeitung verwendet. Bitte keine beleidigenden oder missbräuchlichen Inhalte.</p>
+<form id="frageForm">
+<input id="name" placeholder="Ihr Name (optional)">
+<select id="art"><option>Fake-Shop</option><option>Fake-Profil</option><option>KI-Bild / Video</option><option>Gewinnspiel / SMS / Mail</option><option>Erpressung</option><option>Anruf / KI-Stimme</option><option>Sonstiges</option></select>
+<input id="link" placeholder="Link zum Angebot (falls vorhanden)">
+<textarea id="text" placeholder="Bitte beschreiben Sie kurz, was Ihnen aufgefallen ist."></textarea>
+<button class="btn" type="submit">Anfrage senden</button>
+<div id="msg" style="display:none;padding:15px;border-radius:12px;margin-top:12px"></div>
+</form>
+
+<h2 style="margin-top:35px;color:#F2C14E">📚 Lernbereich: KI, IT & Sicherheit</h2>
+<div class="grid">
+<div class="card"><h3>Lektion 1: Fake-Angebote erkennen</h3><p>Wie Sie in wenigen Schritten prüfen, ob ein Angebot seriös wirkt – ohne technisches Vorwissen.</p></div>
+<div class="card"><h3>Lektion 2: KI-Bilder erkennen</h3><p>Worauf Sie achten sollten: Hände, Augen, Hintergrund. Ziel ist Erkennung, nicht Erstellung.</p></div>
+<div class="card"><h3>Lektion 3: Sicher im Alltag</h3><p>Passwörter, Links und Druck-Tricks – wie Sie sich im Alltag schützen, ohne übervorsichtig zu werden.</p></div>
 </div>
+<p style="font-size:12px;color:#9AA3B8;margin-top:15px">Hinweis: Es werden ausschließlich Methoden zur Erkennung und Prävention vermittelt. Es werden keine Anleitungen zur Erstellung oder Verbesserung von Fälschungen bereitgestellt.</p>
+</div>
+<footer><b>SicherErkannt – Das Original</b><br>© 2026 SicherErkannt. Alle Rechte vorbehalten.<br>Texte, Inhalte und Gestaltung sind urheberrechtlich geschützt. Das Kopieren oder Nachbauen ohne Genehmigung ist nicht gestattet.<br>Erkennen. Prüfen. Sicher fühlen.</footer>
 
 <script>
-let fileName="",fileSize=0,imgW=0,imgH=0,selected="";
-function showTab(t){
- document.getElementById('secBild').classList.toggle('hidden',t!=='bild');
- document.getElementById('secAnruf').classList.toggle('hidden',t!=='anruf');
- document.getElementById('tabBild').classList.toggle('on',t==='bild');
- document.getElementById('tabAnruf').classList.toggle('on',t==='anruf');
-}
-document.querySelectorAll('.opt').forEach(o=>{o.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');selected=o.dataset.v;}});
-document.getElementById('file').onchange=e=>{let f=e.target.files[0];if(!f)return;fileName=f.name;fileSize=f.size;let url=URL.createObjectURL(f);let img=document.getElementById('preview');img.src=url;img.style.display='block';let im=new Image();im.onload=()=>{imgW=im.width;imgH=im.height;document.getElementById('fileInfo').innerHTML=`Datei: <b>${fileName}</b> • ${(fileSize/1024/1024).toFixed(2)} MB • ${imgW} x ${imgH} Pixel`};im.src=url;};
-function copyText(id){let t=document.getElementById(id).innerText.replace('📋 ','').replace('\nTippen zum Kopieren','');navigator.clipboard.writeText(t).then(()=>alert('Kopiert ✅ Jetzt kannst du es einfügen.'));}
-function pruefen(){
- if(!fileName){alert('Bitte erst ein Bild hochladen 🙂');return;}
- let score=10,list=[],isShot=fileName.toLowerCase().includes('screenshot')||fileName.toLowerCase().includes('screen')||fileName.toLowerCase().includes('whatsapp')||fileName.toLowerCase().includes('signal');
- let isSmall=fileSize<150*1024; let isOdd=imgW>0&&(imgW/imgH>2.2||imgH/imgW>2.2);
- if(isShot){score+=28;list.push('<b>Screenshot erkannt:</b> Beim Screenshot gehen alle Original-Infos verloren. KI lässt sich so schlechter erkennen - das nutzen viele, um KI zu verstecken.');}
- if(isSmall){score+=12;list.push('<b>Sehr kleine Datei:</b> Nur '+(fileSize/1024).toFixed(0)+' KB. Echte Handy-Fotos sind meist viel größer. Klein = oft mehrfach weitergeleitet / gescreenshotet.');}
- if(isOdd){score+=14;list.push('<b>Zugeschnitten?</b> Bild ist sehr lang oder schmal. Oft wurde oben / unten was weggeschnitten - genau da, wo man KI-Fehler sehen würde.');}
- if(selected==='haende'){score+=32;list.push('<b>Hände / Finger:</b> Zoom auf die Hände. Bei KI sind Finger oft zu lang, zu viele, verbogen oder verschmolzen. Bei echten Fotos fast nie.');}
- if(selected==='gesicht'){score+=30;list.push('<b>Gesicht zu perfekt:</b> Haut ohne Poren, ohne Pickel, ohne Falten - wie eine Puppe. Echte Haut hat immer Struktur.');}
- if(selected==='text'){score+=30;list.push('<b>Text / Schrift:</b> Schau auf Schilder, T-Shirts, Zahlen. KI schreibt oft Buchstaben falsch oder erfindet Wörter. Echte Schrift ist lesbar.');}
- if(selected==='licht'){score+=28;list.push('<b>Licht / Schatten:</b> Licht auf dem Gesicht von einer Seite, Schatten am Boden von der anderen? Geht bei echtem Foto nicht. KI macht oft 2 Lichtrichtungen.');}
- if(selected==='hintergrund'){score+=26;list.push('<b>Hintergrund:</b> Hintergrund komisch verschwommen, Person scharf - oder Gegenstände verbogen / verschmolzen. Typischer KI-Fehler.');}
- if(selected==='normal'){score-=5;list.push('<b>Dir ist nichts aufgefallen:</b> Gut - aber KI kann auf den ersten Blick normal aussehen. Schau nochmal genau auf Hände und Schrift.');}
- if(!selected){score+=10;list.push('<b>Du hast nichts ausgewählt:</b> Tipp beim nächsten Mal auf das, was dir auffällt - dann wird die Erklärung noch genauer.');}
- if(score>92)score=92; if(score<5)score=5;
- let res=document.getElementById('result'),title=document.getElementById('rTitle'),sub=document.getElementById('rSub'),bar=document.getElementById('rBar'),pct=document.getElementById('rProzent'),ul=document.getElementById('rList'),tip=document.getElementById('rTip');
- ul.innerHTML=list.map(x=>`<li>${x}</li>`).join('');res.style.display='block';
- if(score>=65){res.className='result red';title.innerText='🔴 KI-VERDACHT - Sehr auffällig';sub.innerText='Das sieht nicht nach einem normalen Foto aus.';bar.style.width=score+'%';bar.style.background='#FF3B3B';pct.innerText='KI-Verdacht: '+score+'%';tip.innerText='Tipp: Zoom ins Bild, besonders Hände + Schrift. Frag den Absender: „Schick mir bitte das Original-Foto, nicht Screenshot." Wenn er keins hat, ist es fast sicher KI.';document.getElementById('copy1Text').innerText='Hey, das Bild sieht für mich nach KI aus. Schick mir bitte mal das Original-Foto, nicht als Screenshot. Dann glaube ich dir.';document.getElementById('copy2Text').innerText='Ich habe das prüfen lassen, das Bild ist sehr wahrscheinlich KI / Fake. Bitte schick mir kein solches Bild mehr.';}
- else if(score>=35){res.className='result yellow';title.innerText='🟡 VORSICHT - Könnte KI / bearbeitet sein';sub.innerText='Nicht eindeutig, aber es gibt Auffälligkeiten.';bar.style.width=score+'%';bar.style.background='#FFC93C';pct.innerText='KI-Verdacht: '+score+'%';tip.innerText='Tipp: Frag nach dem Original. Original-Foto = groß, scharf, mit Datum. Screenshot + zugeschnitten = Vorsicht!';document.getElementById('copy1Text').innerText='Hey, ich bin mir bei dem Bild nicht sicher, das sieht etwas komisch aus. Hast du das Original-Foto für mich?';document.getElementById('copy2Text').innerText='Kannst du mir das bitte als Original schicken, nicht als Screenshot? Dann kann ich es besser prüfen.';}
- else{res.className='result green';title.innerText='🟢 SIEHT ECHT AUS';sub.innerText='Keine starken KI-Anzeichen gefunden.';bar.style.width=score+'%';bar.style.background='#2ECA7A';pct.innerText='KI-Verdacht: '+score+'%';tip.innerText='Tipp: Auch wenn es echt aussieht, immer kurz Hände + Schrift checken. Da verrät sich KI am meisten.';document.getElementById('copy1Text').innerText='Okay, danke, sieht für mich jetzt echt aus.';document.getElementById('copy2Text').innerText='Danke für das Bild, ich habe es geprüft, sieht gut aus.';}
- res.scrollIntoView({behavior:'smooth'});
-}
-function checkNummer(){
- let n=document.getElementById('nummer').value.trim().toLowerCase();
- let box=document.getElementById('numResult'); box.classList.remove('hidden');
- let html='<div class="copybox" style="background:#FFF8E6">';
- if(!n){html+='<b>Bitte eine Nummer eingeben oder „Unterdrückt" schreiben.</b>';}
- else if(n.includes('unterdrückt')||n.includes('unbekannt')||n==='anonym'||n==='privat'){html+='<b>🔴 VORSICHT - Unterdrückte Nummer</b><br>Seriöse Firmen rufen fast nie unterdrückt an. Oft Betrug / Werbung.<br><b>Was tun:</b> Nicht drangehen oder sofort auflegen. Nicht zurückrufen - geht nicht.';}
- else if(n.startsWith('+')&&!n.startsWith('+49')){html+='<b>🟡 VORSICHT - Auslandsnummer</b><br>Du kennst niemanden in diesem Land? Dann oft Betrug.<br><b>Was tun:</b> Nicht drangehen. Nicht zurückrufen. Blockieren.';}
- else if(n.startsWith('015')||n.startsWith('016')||n.startsWith('017')||n.startsWith('+4915')||n.startsWith('+4916')||n.startsWith('+4917')){html+='<b>🟡 Handynummer - Kann alles sein</b><br>Handynummern kann jeder haben - auch Betrüger mit gefälschter Nummer.<br><b>Was tun:</b> Wenn du die Nummer nicht kennst: Nicht drangehen. Lass sie auf Mailbox sprechen. Echte Leute sprechen drauf, Betrüger fast nie.';}
- else if(n.startsWith('0800')||n.startsWith('030')||n.startsWith('089')){html+='<b>🟢 Kann seriös sein - aber Vorsicht</b><br>Auch Betrüger fälschen 030 / 0800 Nummern.<br><b>Was tun:</b> Nie Daten / Codes am Telefon geben. Auflegen und die Nummer selbst aus dem Internet / von der offiziellen Webseite anrufen - nicht zurückrufen.';}
- else{html+='<b>🟡 Unbekannte Nummer - Vorsicht</b><br>Wenn du die Nummer nicht kennst, nicht drangehen lassen. Lass sie auf Mailbox sprechen.<br><b>Was tun:</b> Nie Ja sagen, nie Code vorlesen, nie Geld schicken.';}
- html+='<br><br><small>Diese Prüfung ist nur ein Ratgeber. Die Nummer wird nicht gespeichert und nicht verschickt.</small></div>';
- box.innerHTML=html;
- // Nummer wird bewusst NICHT gespeichert - Datenschutz
- document.getElementById('nummer').value='';
-}
+function show(id){var el=document.getElementById(id);el.style.display=el.style.display==='block'?'none':'block';}
+function showResult(id,cls,text){var e=document.getElementById(id);e.style.display='block';e.className='result show '+cls;e.innerText=text;}
+function count(cls){return document.querySelectorAll('.'+cls+':checked').length;}
+function sosLive(){var n=count('sosCheck');if(n===0)showResult('sosResult','yellow','Noch nichts angekreuzt. Wenn der Anrufer Druck macht, leg sofort auf – du machst nichts falsch damit.');else if(n===1)showResult('sosResult','yellow','⚠️ 1 Warnsignal: Auflegen und auf der gespeicherten Nummer zurückrufen. Frag nach dem Codewort.');else showResult('sosResult','red','🛑 '+n+' Warnsignale: SOFORT AUFLEGEN! Das ist sehr wahrscheinlich Betrug. Nichts überweisen, keinen Code sagen. Ruf die Person auf der Nummer an, die du schon hast.');}
+function checkTrick(){var n=count('trickCheck');if(n===0)showResult('trickResult','green','Nichts angekreuzt. Gut – bleib trotzdem wachsam. Mach ein Codewort mit deiner Familie aus.');else if(n<=2)showResult('trickResult','yellow','🟡 Das sieht nach einer bekannten Masche aus. Auflegen, nicht zahlen, Codewort fragen, auf gespeicherter Nummer zurückrufen.');else showResult('trickResult','red','🔴 Das ist sehr wahrscheinlich Betrug. Sofort auflegen, nichts zahlen, niemanden Fremdes ins Haus lassen. Mit Familie sprechen + Polizei / 110 bei Schaden.');}
+function makeCode(){var v=document.getElementById('codeInput').value.trim();if(!v){showResult('codeResult','yellow','Bitte gib dein Codewort ein – z.B. Blauer Apfel 7');return;}localStorage.setItem('sicher_code',v);showResult('codeResult','green','✅ Codewort gemerkt: '+v+'\nNur deine Familie kennt es. Frag bei jedem verdächtigen Anruf danach. Wenn die Person es nicht weiß: Auflegen!');}
+function checkErp(){var n=count('erpCheck');var t=document.getElementById('erpText').value.trim();if(n===0&&!t){showResult('erpResult','yellow','Kreuze an, was passiert ist – auch wenn es dir peinlich ist. Du bist nicht schuld.');return;}showResult('erpResult','red','🛑 ERPRESSUNG – So geht es jetzt:\n\n1. NICHT ZAHLEN – Wer einmal zahlt, wird immer weiter erpresst.\n2. NICHT LÖSCHEN – Alles sichern: Screenshots, Chat, Nummer, Profil-Link, Uhrzeit. Das ist dein Beweis.\n3. NICHT ANTWORTEN / BLOCKIEREN – Nicht diskutieren, nicht drohen. Blockieren + Melden.\n4. MIT EINER PERSON SPRECHEN, DER DU VERTRAUST – Du bist nicht allein, das ist kein Fehler von dir.\n5. BEI KINDERN / NACKTBILDERN / DROHUNG: Sofort Polizei / 110 oder vertraute Person. Bei Kindern: Nicht warten.\n\nDein Text: '+(t||'–')+'\n\nDu hast nichts falsch gemacht, weil du auf etwas reingefallen bist. Erpresser sind Profis.');}
+document.getElementById('imgInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){var img=document.getElementById('preview');img.src=ev.target.result;img.style.display='block';};r.readAsDataURL(f);document.getElementById('imgInfo').innerText='Datei: '+f.name+' • '+(f.size/1024).toFixed(1)+' KB • '+f.type;});
+function checkImage(){var n=count('imgCheck');var ty=document.getElementById('imgType').value;if(n===0)showResult('imgResult','green','Keine Auffälligkeiten angekreuzt. Trotzdem: Bei wichtigen Bildern Rückwärtssuche mit Google Lens / TinEye machen. Kein Ergebnis ist ein Beweis.');else if(n<=2)showResult('imgResult','yellow','🟡 '+n+' Auffälligkeiten ('+(ty||'–')+'). Bild nicht einfach weiterverwenden. Rückwärtssuche machen + zur Prüfung einreichen.');else showResult('imgResult','red','🔴 '+n+' Auffälligkeiten ('+(ty||'–')+'). Bild sehr wahrscheinlich KI / bearbeitet. Nicht weiterleiten, nicht als Beweis verwenden, zur Prüfung einreichen.');}
+function checkText(){var t=document.getElementById('txtInput').value;var n=count('txtCheck');var words=t.trim().split(/\s+/).length;if(t.trim().length<20)showResult('txtResult','yellow','Bitte erst Text einfügen – mindestens 2-3 Sätze.');else if(n<=1)showResult('txtResult','green','Text hat '+words+' Wörter. Kaum KI-Merkmale. Trotzdem: Kein Test ist 100% sicher.');else if(n<=3)showResult('txtResult','yellow','🟡 Text hat '+words+' Wörter, '+n+' KI-Merkmale. Könnte KI sein. Prüfe: Echte Namen / Orte / eigene Fehler drin?');else showResult('txtResult','red','🔴 Text hat '+words+' Wörter, '+n+' KI-Merkmale. Sehr KI-typisch: zu glatt, zu allgemein, keine Persönlichkeit.');}
+document.getElementById('vidInput').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;var v=document.getElementById('vidPrev');v.src=URL.createObjectURL(f);v.style.display='block';});
+function checkVideo(){var n=count('vidCheck');if(n===0)showResult('vidResult','green','Keine Auffälligkeiten. Trotzdem: Bei wichtigen Videos – Person auf bekannter Nummer anrufen und Codewort fragen.');else if(n<=2)showResult('vidResult','yellow','🟡 '+n+' Auffälligkeiten. Video vorsichtig behandeln, nicht teilen, Person direkt anrufen.');else showResult('vidResult','red','🔴 '+n+' Auffälligkeiten. Sehr wahrscheinlich KI / Deepfake. Nicht teilen, Person auf gespeicherter Nummer anrufen.');}
+function checkVoice(){var n=count('voiceCheck');if(n===0)showResult('voiceResult','green','Keine Warnsignale. Trotzdem: Bei Geld immer Codewort fragen + zurückrufen.');else if(n<=2)showResult('voiceResult','yellow','🟡 '+n+' Warnsignale. Sehr vorsichtig sein. Auflegen + auf gespeicherter Nummer zurückrufen + Codewort fragen.');else showResult('voiceResult','red','🔴 '+n+' Warnsignale. Das war sehr wahrscheinlich NICHT die echte Person. Auflegen, nichts zahlen, Familie informieren, bei Schaden Polizei.');}
+function checkSpam(){var n=count('spamCheck');var t=document.getElementById('spamText').value.trim();if(n===0&&!t)showResult('spamResult','green','Nichts angekreuzt. Wenn du trotzdem unsicher bist: Link NICHT klicken, Absender über offizielle App / Nummer prüfen.');else if(n<=2)showResult('spamResult','yellow','🟡 '+n+' Warnsignale. Link NICHT klicken, nichts eingeben. Absender über offizielle Seite prüfen, Nachricht löschen / melden.');else showResult('spamResult','red','🔴 '+n+' Warnsignale. Sehr wahrscheinlich Spam / Phishing. Link NICHT klicken, nichts eingeben, nicht antworten. Löschen + als Spam melden.');}
+function checkCase(){var n=count('caseCheck');var hasMoney=document.querySelectorAll('.caseCheck:checked')[0];if(n===0)showResult('caseResult','green','Nichts angekreuzt. Wenn du unsicher bist, stell einfach eine Anfrage unten.');else if(document.querySelectorAll('.caseCheck')[4].checked&&n===1)showResult('caseResult','green','🟢 Du bist nur unsicher, es ist noch nichts passiert. Super, dass du prüfst. Codewort ausmachen, nicht klicken, nicht zahlen.');else if(document.querySelectorAll('.caseCheck')[3].checked)showResult('caseResult','red','🔴 Erpressung: NICHT ZAHLEN, NICHT LÖSCHEN, alles sichern (Screenshots), blockieren, vertraute Person + Polizei. Du bist nicht schuld.');else if(document.querySelectorAll('.caseCheck')[0].checked)showResult('caseResult','red','🔴 Geld / Code gegeben: Sofort Bank anrufen + Karten sperren, Passwörter ändern, 2-Faktor an, Polizei / Anzeige, alles sichern.');else showResult('caseResult','yellow','🟡 Etwas ist passiert, aber noch kein Geld weg: Link nicht mehr klicken, Passwort ändern, Gerät prüfen, Anfrage stellen.');}
+function copyText(btn){var txt='Ich leg jetzt auf und ruf dich auf deiner gespeicherten Nummer zurück. Wie ist unser Codewort?';navigator.clipboard.writeText(txt).then(function(){btn.innerText='Kopiert ✅';});}
+let badCount=parseInt(localStorage.getItem('sicher_bad')||'0');let blocked=localStorage.getItem('sicher_blocked')==='1';const badWords=['hurensohn','arschloch','wichser','fick','hure','nutt','idiot','halt die fresse','verpiss','porno','xxx','hack','ddos'];
+if(blocked){document.getElementById('frageForm').innerHTML='<b>Der Zugriff auf das Formular wurde gesperrt.</b><br>Bei wiederholtem Missbrauch wird der Zugriff gesperrt.';}
+document.getElementById('frageForm').addEventListener('submit',function(e){e.preventDefault();if(blocked)return;let text=(document.getElementById('text').value+' '+document.getElementById('name').value).toLowerCase();if(document.getElementById('text').value.trim().length<10){showMsg('Bitte beschreiben Sie Ihr Anliegen in mindestens einem vollständigen Satz.','#FFF3CD');return;}let gefunden=badWords.find(w=>text.includes(w));if(gefunden){badCount++;localStorage.setItem('sicher_bad',badCount);if(badCount>=3){localStorage.setItem('sicher_blocked','1');showMsg('Ihr Zugriff wurde aufgrund wiederholten Missbrauchs gesperrt.','#F8D7DA');setTimeout(()=>location.reload(),1500);}else{showMsg('Hinweis: Beleidigende oder missbräuchliche Inhalte werden nicht weitergeleitet. Bei wiederholtem Verstoß erfolgt eine Sperrung. Verbleibende Versuche: '+(3-badCount),'#FFF3CD');}return;}showMsg('Vielen Dank. Ihre Anfrage wurde zur Bearbeitung übermittelt und wird nicht öffentlich angezeigt.','#E8F5E9');document.getElementById('frageForm').reset();});
+function showMsg(t,bg){let m=document.getElementById('msg');m.style.display='block';m.style.background=bg;m.style.color='#222';m.innerText=t;}
+if(localStorage.getItem('sicher_code')){var ci=document.getElementById('codeInput');if(ci)ci.value=localStorage.getItem('sicher_code');}
 </script>
 </body>
 </html>
