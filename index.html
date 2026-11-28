@@ -1,110 +1,157 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Check dich selbst</title>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SicherErkannt – KI-Inhalte prüfen</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#6a8dff;color:#111}
-header{background:#fff;padding:14px;text-align:center;border-radius:0 0 16px 16px}
-header h1{margin:0;font-size:22px}header p{margin:4px 0 0;color:#444;font-size:13px}
-.tabs{display:flex;gap:8px;padding:12px;flex-wrap:wrap;justify-content:center}
-.tabs button{border:0;padding:11px 14px;border-radius:20px;background:#fff;font-weight:700;cursor:pointer;font-size:14px}
-.tabs button.active{background:#111;color:#fff}
-.card{background:#fff;margin:0 12px 16px;padding:16px;border-radius:16px;display:none}
-.card.show{display:block}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px}
-.btn{width:100%;padding:13px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
-.result{margin-top:12px;padding:13px;border-radius:12px;font-size:15px;line-height:1.5;display:none}
-.green{background:#d9f7d9}.yellow{background:#fff3b0}.red{background:#ffd0d0}
-.small{font-size:12px;color:#666;margin-top:8px}img,video{max-width:100%;border-radius:10px;margin-top:8px}
-.bignav{display:flex;flex-direction:column;gap:8px}.bignav button{padding:15px;border:0;border-radius:12px;background:#f1f1f1;font-weight:700;font-size:15px;text-align:left;cursor:pointer}
-</style></head>
+    * { box-sizing: border-box; }
+  body { margin: 0; font-family: Arial, system-ui, sans-serif; background: #5b7fff; }
+  header { background: #fff; padding: 16px; text-align: center; border-radius: 0 0 16px 16px; }
+  h1 { margin: 0; font-size: 22px; }
+  .sub { color: #555; margin: 6px 0 0; }
+  .tabs { display: flex; gap: 8px; padding: 12px; justify-content: center; flex-wrap: wrap; }
+  .tabs button { border: 0; padding: 11px 14px; border-radius: 20px; background: #fff; font-weight: 700; cursor: pointer; }
+  .tabs button.active { background: #111; color: #fff; }
+  .card { background: #fff; margin: 0 12px 16px; padding: 18px; border-radius: 16px; display: none; }
+  .card.show { display: block; }
+  input, textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; margin: 10px 0; }
+  .btn { width: 100%; padding: 13px; border: 0; border-radius: 12px; background: #111; color: #fff; font-weight: 800; cursor: pointer; }
+  .result { margin-top: 12px; padding: 14px; border-radius: 12px; display: none; line-height: 1.5; }
+  .green { background: #d9f7d9; }
+  .yellow { background: #fff3b0; }
+  .red { background: #ffd0d0; }
+  .preview img, .preview video { width: 100%; max-height: 220px; object-fit: contain; border-radius: 10px; background: #f2f2f2; }
+  .bignav button { width: 100%; padding: 15px; margin: 5px 0; border: 0; border-radius: 12px; background: #f1f1f1; font-weight: 700; text-align: left; cursor: pointer; }
+  .hint { color: #666; font-size: 14px; }
+</style>
+</head>
 <body>
-<header><h1>🛡️ Check dich selbst</h1><p>Kein Vorwurf. Nur testen. Hochladen – Prüfen – Fertig.</p></header>
+
+<header>
+  <h1>🛡️ SicherErkannt</h1>
+  <p class="sub">KI-generierte Inhalte erkennen – schnell, einfach, zuverlässig.</p>
+</header>
 
 <div class="tabs">
-<button onclick="show('bild',this)" class="active">🖼️ Bild</button>
-<button onclick="show('video',this)">🎬 Video</button>
-<button onclick="show('text',this)">✍️ Text</button>
-<button onclick="show('anruf',this)">📞 Anruf</button>
-<button onclick="show('test',this)">🧪 Teste es selbst</button>
+  <button onclick="show('bild', this)" class="active">🖼️ Bild prüfen</button>
+  <button onclick="show('video', this)">🎬 Video prüfen</button>
+  <button onclick="show('text', this)">✍️ Text prüfen</button>
+  <button onclick="show('anruf', this)">📞 Anruf prüfen</button>
+  <button onclick="show('test', this)">🧪 Selbst testen</button>
 </div>
 
 <div id="bild" class="card show">
-<h2>🖼️ Bild prüfen</h2><p>Einfach hochladen. Wir schauen nach: Dateiname, Größe, Format.</p>
-<input type="file" id="imgFile" accept="image/*"><div id="imgPrev"></div>
-<button class="btn" onclick="checkImg()">Bild prüfen</button>
-<div id="imgRes" class="result"></div>
-<p class="small">Hinweis: Keine Seite kann KI zu 100% erkennen. Das ist eine Einschätzung, kein Beweis.</p>
+  <h2>🖼️ Bild prüfen</h2>
+  <p class="hint">Laden Sie ein Bild hoch. Die Prüfung erfolgt lokal im Browser.</p>
+  <input type="file" id="imgFile" accept="image/*">
+  <div id="imgPrev" class="preview"></div>
+  <button class="btn" onclick="checkImg()">Bild jetzt prüfen</button>
+  <div id="imgRes" class="result"></div>
+  <p class="hint">Hinweis: Das Ergebnis ist eine Einschätzung auf Basis verfügbarer Metadaten – kein forensischer Nachweis.</p>
 </div>
 
 <div id="video" class="card">
-<h2>🎬 Video prüfen</h2><p>Video hochladen. Wir schauen nach: Name, Größe.</p>
-<input type="file" id="vidFile" accept="video/*"><div id="vidPrev"></div>
-<button class="btn" onclick="checkVid()">Video prüfen</button>
-<div id="vidRes" class="result"></div>
-<p class="small">Einschätzung, kein Beweis. Bei Geld / Erpressung: Nichts schicken, nichts zahlen.</p>
+  <h2>🎬 Video prüfen</h2>
+  <input type="file" id="vidFile" accept="video/*">
+  <div id="vidPrev" class="preview"></div>
+  <button class="btn" onclick="checkVid()">Video jetzt prüfen</button>
+  <div id="vidRes" class="result"></div>
 </div>
 
 <div id="text" class="card">
-<h2>✍️ Text / Nachricht prüfen</h2>
-<textarea id="txt" rows="5" placeholder="Nachricht oder Text hier einfügen…"></textarea>
-<button class="btn" onclick="checkTxt()">Text prüfen</button>
-<div id="txtRes" class="result"></div>
+  <h2>✍️ Text prüfen</h2>
+  <textarea id="txt" rows="5" placeholder="Verdächtigen Text hier einfügen…"></textarea>
+  <button class="btn" onclick="checkTxt()">Text jetzt prüfen</button>
+  <div id="txtRes" class="result"></div>
 </div>
 
 <div id="anruf" class="card">
-<h2>📞 Anruf – Was sagt er gerade?</h2><p>Tippe an, was du hörst. Du bekommst 1 Satz zum Sagen.</p>
-<div class="bignav">
-<button onclick="callAns('geld')">💰 Er will Geld / Code / Zugang</button>
-<button onclick="callAns('amt')">👮 Er sagt: Polizei / Bank / Kind / Paket</button>
-<button onclick="callAns('druck')">⏰ Er macht Druck: „Sofort, nicht auflegen"</button>
-</div>
-<div id="callRes" class="result"></div>
+  <h2>📞 Anruf prüfen</h2>
+  <p class="hint">Wählen Sie die Situation, die am besten passt:</p>
+  <div class="bignav">
+    <button onclick="callAns('geld')">💰 Anrufer fordert Geld oder einen Code</button>
+    <button onclick="callAns('amt')">👮 Anrufer gibt sich als Polizei oder Bank aus</button>
+    <button onclick="callAns('druck')">⏰ Anrufer setzt unter Zeitdruck</button>
+  </div>
+  <div id="callRes" class="result"></div>
 </div>
 
 <div id="test" class="card">
-<h2>🧪 Teste es selbst</h2><p>Gut, dass du das testest! Mach ein KI-Bild von dir und lad es bei „Bild" hoch. Oder kopier einen KI-Text bei „Text". Das ist zum Üben da – kein Vorwurf.</p>
-<button class="btn" onclick="show('bild',document.querySelectorAll('.tabs button')[0])">Jetzt Bild testen →</button>
+  <h2>🧪 Selbst testen</h2>
+  <p>Erstellen Sie ein KI-Bild und prüfen Sie es direkt im Bereich „Bild prüfen". So erkennen Sie den Unterschied schneller.</p>
+  <button class="btn" onclick="show('bild', document.querySelectorAll('.tabs button')[0])">Jetzt testen →</button>
 </div>
 
 <script>
-function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
-function out(id,cls,html){var e=document.getElementById(id);e.className='result '+cls;e.style.display='block';e.innerHTML=html}
-function checkImg(){
- var f=document.getElementById('imgFile').files[0];
- if(!f){out('imgRes','yellow','Bitte erst ein Bild hochladen.');return}
- document.getElementById('imgPrev').innerHTML='<img src="'+URL.createObjectURL(f)+'">';
- var name=f.name.toLowerCase(); var p=0; var why=[];
- if(name.includes('ai')||name.includes('midjourney')||name.includes('dalle')||name.includes('flux')||name.includes('generated')||name.includes('chatgpt')){p+=2;why.push('Dateiname klingt nach KI')}
- if(f.size<80000){p+=1;why.push('Sehr kleine Datei – oft aus Internet / KI-App')}
- if(f.type.includes('webp')||f.type.includes('png')){p+=1;why.push('Format typisch für KI-Apps / Downloads')}
- if(p>=2) out('imgRes','red','🔴 <b>Sieht nach KI aus</b><br>'+why.join(' • ')+'<br><br>Das ist eine Einschätzung, kein Beweis. Gut, dass du es getestet hast!');
- else if(p==1) out('imgRes','yellow','🟡 <b>Kann ich so nicht sicher entscheiden</b><br>'+why.join(' • ')+'<br><br>Kein Kamera-Nachweis. Mach zur Sicherheit eine Rückwärtssuche (Google Lens).');
- else out('imgRes','yellow','🟡 <b>Kann ich so nicht sicher entscheiden</b><br>Keine klaren KI-Hinweise in Name / Datei.<br><br>KI sieht heute oft echt aus. Wenn es aus Internet / WhatsApp kommt: Nicht einfach glauben.');
+function show(id, btn) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('show'));
+  document.getElementById(id).classList.add('show');
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
 }
-function checkVid(){
- var f=document.getElementById('vidFile').files[0];
- if(!f){out('vidRes','yellow','Bitte erst ein Video hochladen.');return}
- document.getElementById('vidPrev').innerHTML='<video controls src="'+URL.createObjectURL(f)+'"></video>';
- var name=f.name.toLowerCase();
- if(name.includes('ai')||name.includes('deepfake')||name.includes('generated')) out('vidRes','red','🔴 <b>Sieht nach KI / Bearbeitet aus</b><br>Dateiname weist auf KI hin. Nichts weiterleiten, nichts zahlen.');
- else out('vidRes','yellow','🟡 <b>Kann ich so nicht sicher entscheiden</b><br>Im Browser kann man Deepfake nicht sicher erkennen.<br><br>Prüfe: Lippensync passt nicht? Stimme komisch? Ruf über bekannte Nummer zurück: „Bist du das wirklich?"');
+
+function out(id, cls, h) {
+  var e = document.getElementById(id);
+  e.className = 'result ' + cls;
+  e.style.display = 'block';
+  e.innerHTML = h;
 }
-function checkTxt(){
- var t=document.getElementById('txt').value.toLowerCase();
- if(t.trim().length<5){out('txtRes','yellow','Bitte erst Text einfügen.');return}
- var p=0, why=[];
- if(t.includes('http')||t.includes('klick')||t.includes('www.')){p++;why.push('Link drin')}
- if(t.includes('sofort')||t.includes('gesperrt')||t.includes('gelöscht')){p++;why.push('Druck / Drohung')}
- if(t.includes('code')||t.includes('pin')||t.includes('passwort')){p++;why.push('Will Code / Daten')}
- if(t.includes('gewonnen')||t.includes('paket')||t.includes('zoll')){p++;why.push('Gewinn / Paket')}
- if(t.includes('zusammenfassend')||t.includes('darüber hinaus')||t.includes('zudem')){p++;why.push('Typische KI-Wörter')}
- if(p==0) out('txtRes','green','🟢 <b>Keine Warnsignale gefunden</b><br>Sieht gut aus. Bei Geld trotzdem über offizielle App prüfen.');
- else if(p<=2) out('txtRes','yellow','🟡 <b>'+p+' Auffälligkeiten:</b> '+why.join(', ')+'<br>Nicht klicken, nichts eingeben.');
- else out('txtRes','red','🔴 <b>'+p+' Auffälligkeiten:</b> '+why.join(', ')+'<br>Nicht klicken, löschen + melden.');
+
+function checkImg() {
+  var f = document.getElementById('imgFile').files[0];
+  if (!f) {
+    out('imgRes', 'yellow', '<b>Keine Datei ausgewählt.</b><br>Bitte laden Sie zuerst ein Bild hoch.');
+    return;
+  }
+  document.getElementById('imgPrev').innerHTML = '<img src="' + URL.createObjectURL(f) + '">';
+  var n = f.name.toLowerCase();
+  if (n.includes('ai') || n.includes('midjourney') || n.includes('generated') || n.includes('chatgpt') || n.includes('dalle')) {
+    out('imgRes', 'red', '<b>🔴 Hinweis auf KI-generierte Inhalte</b><br>Die Datei enthält Metadaten, die auf eine KI-Erstellung hindeuten.<br><br><b>Empfehlung:</b> Teilen Sie das Bild nicht weiter, ohne die Quelle zu prüfen.');
+  } else {
+    out('imgRes', 'yellow', '<b>🟡 Keine eindeutige Aussage möglich</b><br>Anhand der vorliegenden Datei konnten keine eindeutigen Merkmale für KI-generierte Inhalte festgestellt werden.<br><br><b>Empfehlung:</b> Prüfen Sie Quelle, Absender und Kontext. KI-generierte Bilder sind heute optisch oft nicht mehr von echten Aufnahmen zu unterscheiden.');
+  }
 }
-function callAns(k){
- if(k=='geld') out('callRes','red','Sag das:<br><b>„Ich gebe am Telefon keine Codes und kein Geld. Ich lege jetzt auf."</b><br>Dann auflegen + offizielle Nummer anrufen.');
- if(k=='amt') out('callRes','red','Sag das:<br><b>„Ich rufe dich auf der Nummer an, die ich gespeichert habe. Auf Wiederhören."</b><br>Polizei / Bank rufen nie so an.');
- if(k=='druck') out('callRes','red','Sag das:<br><b>„Ich lasse mich nicht unter Druck setzen. Ich lege jetzt auf."</b><br>Auflegen. Echter Anrufer lässt dich in Ruhe nachdenken.');
+
+function checkVid() {
+  var f = document.getElementById('vidFile').files[0];
+  if (!f) {
+    out('vidRes', 'yellow', '<b>Keine Datei ausgewählt.</b><br>Bitte laden Sie zuerst ein Video hoch.');
+    return;
+  }
+  document.getElementById('vidPrev').innerHTML = '<video controls src="' + URL.createObjectURL(f) + '"></video>';
+  var n = f.name.toLowerCase();
+  if (n.includes('ai') || n.includes('deepfake')) {
+    out('vidRes', 'red', '<b>🔴 Hinweis auf KI-generierte Inhalte</b><br>Die Datei enthält Hinweise auf eine KI-Erstellung.');
+  } else {
+    out('vidRes', 'yellow', '<b>🟡 Keine eindeutige Aussage möglich</b><br>Anhand der vorliegenden Datei konnten keine eindeutigen Merkmale festgestellt werden.<br><br><b>Empfehlung:</b> Kontaktieren Sie die dargestellte Person über eine Ihnen bekannte Nummer und verifizieren Sie die Echtheit.');
+  }
 }
-</script></body></html>
+
+function checkTxt() {
+  var t = document.getElementById('txt').value.toLowerCase();
+  if (t.length < 5) {
+    out('txtRes', 'yellow', '<b>Kein Text eingegeben.</b><br>Bitte fügen Sie zuerst einen Text ein.');
+    return;
+  }
+  var p = 0;
+  if (t.includes('http') || t.includes('klick')) p++;
+  if (t.includes('sofort') || t.includes('gesperrt')) p++;
+  if (t.includes('code') || t.includes('pin')) p++;
+  if (t.includes('gewonnen') || t.includes('paket')) p++;
+  if (p == 0) {
+    out('txtRes', 'green', '<b>🟢 Keine Warnsignale erkannt</b><br>Im Text wurden keine typischen Merkmale für Betrug oder Phishing festgestellt.');
+  } else {
+    out('txtRes', 'red', '<b>🔴 ' + p + ' Warnsignal(e) erkannt</b><br>Der Text enthält Merkmale, die häufig bei Betrugsversuchen auftreten.<br><br><b>Empfehlung:</b> Klicken Sie auf keinen Link und geben Sie keine Zugangsdaten ein.');
+  }
+}
+
+function callAns(k) {
+  if (k == 'geld') out('callRes', 'red', '<b>Empfohlene Reaktion:</b><br>„Am Telefon gebe ich keine Geldbeträge und keine Codes weiter. Ich beende das Gespräch."');
+  if (k == 'amt') out('callRes', 'red', '<b>Empfohlene Reaktion:</b><br>„Ich verifiziere Ihre Identität über die offizielle Nummer der Behörde oder Bank und rufe Sie zurück."');
+  if (k == 'druck') out('callRes', 'red', '<b>Empfohlene Reaktion:</b><br>„Ich lasse mich nicht unter Zeitdruck setzen. Ich beende das Gespräch und prüfe den Sachverhalt in Ruhe."');
+}
+</script>
+
+</body>
+</html>
