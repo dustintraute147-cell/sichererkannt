@@ -1,12 +1,11 @@
-
-<!-- SicherErkannt V1.2 ANONYM - Stand: 28.11.2026 -->
+<!-- SicherErkannt V2.0 PRO - Professionelles Prüf-Tool + Anfrage - Stand: 28.11.2026 -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SicherErkannt - Erkennen. Prüfen. Sicher fühlen.</title>
-<meta name="description" content="SicherErkannt - Das Original. Hilfe bei Fake-Shops, Fake-Profilen, KI-Bildern und Betrug.">
+<meta name="description" content="SicherErkannt - Das Original. Professionelle Prüfung bei Fake-Shops, Fake-Profilen, KI-Bildern und Betrug.">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#071426;color:#fff}
@@ -27,6 +26,20 @@ input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px soli
 footer{padding:25px;text-align:center;font-size:12px;color:#8A97AB;background:#050E1C}
 .chip{display:inline-block;background:#162E4D;color:#fff;padding:6px 12px;border-radius:20px;font-size:12px;margin:3px}
 .badge{background:#E8F5E9;color:#1B5E20;padding:8px 14px;border-radius:20px;font-size:13px;font-weight:700;display:inline-block;margin-top:12px}
+/* PRO TOOL */
+.pro-tool{background:#0B1D33;color:#fff;border-radius:18px;padding:24px;margin-top:30px}
+.pro-tool h2{color:#fff}.pro-tool p{color:#CBD5E1}
+.pro-box{background:#fff;color:#071426;border-radius:14px;padding:18px;margin-top:16px}
+.pro-check{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:14px;margin:10px 0}
+.pro-check b{display:block}.pro-check p{color:#475569;font-size:14px;margin:6px 0 8px}
+.pro-check label{font-weight:normal;display:block;margin:6px 0;font-size:14px}
+#preview{width:100%;max-height:320px;object-fit:contain;border-radius:10px;margin-top:12px;display:none;background:#eee}
+.info{background:#F1F5F9;padding:12px;border-radius:10px;font-size:14px;line-height:1.6;margin-top:12px;color:#222}
+.btn-dark{background:#071426;color:#fff;padding:13px 20px;border-radius:30px;font-weight:800;border:none;cursor:pointer;width:100%;margin-top:10px}
+.btn-outline{background:#fff;color:#071426;border:2px solid #071426;padding:11px;border-radius:12px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+.result{padding:16px;border-radius:12px;margin-top:18px;display:none;color:#222}
+.result.green{background:#DCFCE7}.result.yellow{background:#FEF9C3}.result.red{background:#FEE2E2}
+.small{font-size:13px;color:#64748B}
 </style>
 </head>
 <body>
@@ -34,11 +47,12 @@ footer{padding:25px;text-align:center;font-size:12px;color:#8A97AB;background:#0
 <div class="hero">
 <div><span class="chip">Fake-Shops</span><span class="chip">KI-Bilder</span><span class="chip">Fake-Profile</span><span class="chip">Betrug</span></div>
 <h1>Erkennen.<br><span>Prüfen.</span><br>Sicher fühlen.</h1>
-<p>Sie sind unsicher? Hier erhalten Sie eine klare Einschätzung: Worum handelt es sich, woran erkennen Sie es und was ist der nächste sinnvolle Schritt.</p>
+<p>Sie sind unsicher? Prüfen Sie Ihr Bild jetzt selbst - professionell und strukturiert. Bei speziellen Fällen übernehmen wir die Detail-Prüfung.</p>
 <div class="badge">✓ Das Original – SicherErkannt</div>
-<br><br><a class="btn" href="#finder">Lösung finden →</a>
+<br><br><a class="btn" href="#tool">Bild jetzt professionell prüfen →</a>
 <p style="font-size:12px;margin-top:14px;opacity:.7">Hinweis: Keine Rechtsberatung und keine 100% Garantie. Es handelt sich um Hinweise zur Einschätzung, die auf Erfahrung und typischen Merkmalen basieren.</p>
 </div>
+
 <div class="white" id="finder">
 <h2>🔍 Lösungs-Finder – Was ist Ihnen aufgefallen?</h2>
 <p>Bitte wählen Sie Ihr Anliegen aus. Sie erhalten sofort eine strukturierte Handlungsempfehlung.</p>
@@ -48,7 +62,66 @@ footer{padding:25px;text-align:center;font-size:12px;color:#8A97AB;background:#0
 <div class="card" onclick="show('a3')"><h3>👤 Verdächtiger Kontakt</h3><p>Neues Profil, möchte schnell auf WhatsApp wechseln?</p><div class="answer" id="a3"><b>Empfehlung:</b><br>1. Keine Geldüberweisung<br>2. Bilder- und Profilprüfung durchführen<br>3. Nicht auf einen anderen Messenger wechseln<br>4. Profil zur Prüfung einreichen</div></div>
 <div class="card" onclick="show('a4')"><h3>🖼️ Bild – echt oder KI-generiert?</h3><p>Hände, Augen oder Hintergrund wirken ungewöhnlich?</p><div class="answer" id="a4"><b>Empfehlung:</b><br>1. Hände und Finger prüfen<br>2. Augen und Pupillen vergleichen<br>3. Schrift im Hintergrund prüfen<br>4. Bild oder Link zur Prüfung einreichen</div></div>
 </div>
+
+<!-- PROFESSIONELLES TOOL -->
+<div class="pro-tool" id="tool">
+<span class="badge">PROFESSIONELLES PRÜF-TOOL • DATEN BLEIBEN AUF IHREM GERÄT</span>
+<h2 style="margin-top:12px">🛡️ Bild-Prüfung - Professioneller Prüfprozess</h2>
+<p>Prüfung in 3 Schritten, wie bei einem Prüfprotokoll. Ihr Bild wird nur in Ihrem Browser verarbeitet und nicht auf einen Server hochgeladen.</p>
+
+<div class="pro-box">
+<h3>Schritt 1: Bild sichern & hochladen</h3>
+<input type="file" id="fileInput" accept="image/*">
+<img id="preview">
+<div id="fileInfo" class="info" style="display:none"></div>
+
+<h3 style="margin-top:20px">Schritt 2: Professionelle Prüfung</h3>
+
+<div class="pro-check">
+<b>1. Herkunft des Bildes</b>
+<p>Woher stammt das Bild? Die Herkunft ist der wichtigste Hinweis auf Echtheit.</p>
+<select id="q1"><option value="0">Bitte wählen...</option><option value="0">Direkt vom Fotografen / Original-Kamera</option><option value="1">Per E-Mail erhalten</option><option value="2">Per WhatsApp / Messenger erhalten (komprimiert)</option><option value="3">Aus Social Media / Screenshot</option><option value="4">Von unbekannter Person / Unbekannte Quelle</option></select>
+</div>
+
+<div class="pro-check">
+<b>2. Metadaten (EXIF)</b>
+<p>Bei professionellen Originalen sind meist Datum und Kamera vorhanden. Fehlende Daten sind ein Warnsignal.</p>
+<div id="exifInfo" class="info">Noch kein Bild geladen.</div>
+</div>
+
+<div class="pro-check">
+<b>3. Visuelle KI- & Manipulations-Anzeichen</b>
+<p>Bitte Bild genau ansehen und ehrlich beantworten:</p>
+<label><input type="checkbox" class="vis"> Hände / Finger sehen unnatürlich aus</label>
+<label><input type="checkbox" class="vis"> Augen / Zähne / Ohren sehen unnatürlich aus</label>
+<label><input type="checkbox" class="vis"> Schrift / Logo im Bild ist verzerrt oder fehlerhaft</label>
+<label><input type="checkbox" class="vis"> Haut sieht zu glatt / plastikartig aus</label>
+<label><input type="checkbox" class="vis"> Licht / Schatten passen nicht zusammen</label>
+<label><input type="checkbox" class="vis"> Hintergrund ist unscharf / verzerrt an den Rändern</label>
+</div>
+
+<div class="pro-check">
+<b>4. Rückwärtssuche - Herkunft im Internet prüfen</b>
+<p>Prüfen Sie, ob das Bild bereits woanders verwendet wurde. Das ist der stärkste Hinweis auf geklaute / Fake-Bilder.</p>
+<button class="btn-outline" onclick="window.open('https://lens.google.com/','_blank')">🔍 Google Lens öffnen - Bild dort hochladen</button>
+<button class="btn-outline" onclick="window.open('https://tineye.com/','_blank')">🔍 TinEye öffnen - Bild dort hochladen</button>
+<label style="margin-top:10px;font-weight:bold">Ergebnis der Rückwärtssuche:</label>
+<select id="q4"><option value="0">Bitte wählen...</option><option value="0">Bild wurde nirgends sonst gefunden - spricht für Original</option><option value="2">Bild wurde auf seriösen Seiten gefunden</option><option value="4">Bild wurde auf vielen fremden / verdächtigen Seiten gefunden</option><option value="4">Bild wurde mit anderem Namen / anderem Zusammenhang gefunden</option></select>
+</div>
+
+<button class="btn" style="width:100%;margin-top:14px" onclick="auswerten()">➔ PRÜFBERICHT ERSTELLEN</button>
+<div id="result" class="result"></div>
+
+<div id="specialBox" style="display:none;margin-top:20px;border-top:1px solid #E2E8F0;padding-top:16px">
+<h3>Spezielle Anfrage - Detail-Prüfung durch SicherErkannt</h3>
+<p class="small">Für gerichtsfeste, geschäftliche oder komplexe Fälle. Wir prüfen manuell mit forensischen Methoden.</p>
+<a href="#fragen" class="btn-dark" style="display:block;text-align:center;text-decoration:none;padding:14px;border-radius:30px">Spezielle Prüfung anfragen →</a>
+</div>
+</div>
+</div>
+
 <div class="box"><b>⚠️ Aktuelle Warnung</b><br>Dieser Bereich wird regelmäßig aktualisiert. Beispiel: Aktuell kursierende Fake-Shops, Phishing-SMS oder manipulierte Gewinnspiele. Bitte regelmäßig prüfen.</div>
+
 <h2 style="margin-top:35px" id="fragen">💬 Anfrage stellen – Sie erhalten eine persönliche Antwort</h2>
 <p>Sie haben etwas gesehen und sind unsicher? Beschreiben Sie Ihr Anliegen. Ihre Anfrage wird nicht öffentlich angezeigt und nur zur Bearbeitung verwendet. Bitte keine beleidigenden oder missbräuchlichen Inhalte.</p>
 <form id="frageForm">
@@ -59,6 +132,7 @@ footer{padding:25px;text-align:center;font-size:12px;color:#8A97AB;background:#0
 <button class="btn" type="submit">Anfrage senden</button>
 <div id="msg" style="display:none;padding:15px;border-radius:12px;margin-top:12px"></div>
 </form>
+
 <h2 style="margin-top:35px">📚 Lernbereich: KI, IT & Sicherheit</h2>
 <div class="grid">
 <div class="card"><h3>Lektion 1: Fake-Angebote erkennen</h3><p>Wie Sie in wenigen Schritten prüfen, ob ein Angebot seriös wirkt – ohne technisches Vorwissen.</p></div>
@@ -89,6 +163,28 @@ document.getElementById('frageForm').addEventListener('submit', function(e){
   document.getElementById('frageForm').reset();
 });
 function showMsg(t,bg){ let m=document.getElementById('msg'); m.style.display='block'; m.style.background=bg; m.style.color='#222'; m.innerText=t; }
+// PRO TOOL LOGIC
+document.getElementById('fileInput').addEventListener('change', function(e){
+  let f=e.target.files[0]; if(!f) return;
+  let r=new FileReader();
+  r.onload=function(ev){ let img=document.getElementById('preview'); img.src=ev.target.result; img.style.display='block'; };
+  r.readAsDataURL(f);
+  document.getElementById('fileInfo').style.display='block';
+  document.getElementById('fileInfo').innerHTML="<b>Datei:</b> "+f.name+"<br><b>Größe:</b> "+(f.size/1024).toFixed(1)+" KB<br><b>Typ:</b> "+f.type+"<br><b>Letzte Änderung:</b> "+new Date(f.lastModified).toLocaleString('de-DE');
+  document.getElementById('exifInfo').innerHTML="Bild geladen. Hinweis: Wenn das Bild per WhatsApp / Screenshot kam, sind EXIF-Daten meist entfernt. Das allein ist kein Beweis für Fälschung, aber ein Warnsignal in Kombination mit anderen Punkten. Für eine vollständige EXIF-Analyse empfehlen wir die spezielle Prüfung.";
+});
+function auswerten(){
+  let score=parseInt(document.getElementById('q1').value)+parseInt(document.getElementById('q4').value);
+  let vis=document.querySelectorAll('.vis:checked').length;
+  score+=vis*1;
+  let res=document.getElementById('result');
+  res.style.display='block';
+  document.getElementById('specialBox').style.display='block';
+  if(score<=1){ res.className='result green'; res.innerHTML="<h3>🟢 ERGEBNIS: Keine wesentlichen Auffälligkeiten</h3><p>Score: "+score+" / 12<br>Das Bild zeigt keine typischen Manipulations-Anzeichen. Trotzdem: Bei wichtigen Entscheidungen empfehlen wir die spezielle Prüfung.</p>"; }
+  else if(score<=4){ res.className='result yellow'; res.innerHTML="<h3>🟡 ERGEBNIS: Auffälligkeiten - Weitere Prüfung empfohlen</h3><p>Score: "+score+" / 12<br>Es wurden Auffälligkeiten festgestellt. Bitte Bild nicht ungeprüft weiterverwenden. Für eine sichere Aussage: Spezielle Prüfung anfragen.</p>"; }
+  else { res.className='result red'; res.innerHTML="<h3>🔴 ERGEBNIS: Hohe Auffälligkeit - Vorsicht</h3><p>Score: "+score+" / 12<br>Mehrere Warnsignale. Bild nicht weiterverwenden, nicht weiterleiten und spezielle Detail-Prüfung anfragen.</p>"; }
+  res.scrollIntoView({behavior:'smooth'});
+}
 </script>
 </body>
 </html>
