@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SicherErkannt</title>
+<style>
+body{font-family:Arial;text-align:center;padding:20px;background:#f2f2f2}
+h1{color:#111}
+.box{background:white;padding:20px;border-radius:15px;max-width:400px;margin:auto}
+button{background:black;color:white;padding:12px 20px;border:none;border-radius:10px;font-size:16px}
+input{width:90%;padding:10px;margin:10px 0}
+</style>
+</head>
+<body>
+<h1>SicherErkannt ✅</h1>
+<div class="box">
+<p>Gib einen Namen ein und prüfe ihn:</p>
+<input id="name" placeholder="Name eingeben">
+<br>
+<button onclick="check()">Prüfen</button>
+<p id="result"></p>
+</div>
+<script>
+function check(){
+let n=document.getElementById('name').value;
+document.getElementById('result').innerText = n ? 'Geprüft: ' + n : 'Bitte Name eingeben';
+}
+</script>
+</body>
+</html>
